@@ -1,0 +1,2151 @@
+[
+  {
+    "content": "Collection: Twitter API v2\n\nThis is a Postman Collection for the Twitter API v2 endpoints. \n\nRefer to the main [Twitter API documentation](https://developer.twitter.com/en/docs) for more details.\n\nIf you have an API-related question, you can also discuss in the developer [community forum](https://twittercommunity.com).\n\n## Installation\n\n### Quick install\n\nGo to the [Collection](https://t.co/twitter-api-postman) and click `Run in Postman`.\n\n### Manual install\n\nYou can also download this Collection from a GitHub repo here: https://github.com/twitterdev/postman-twitter-api\n\n## Environment\n\nThis Collection includes a pre-configured Environment. You will need to set up the following variables in order to run each request (depending on the authentication type used by the request you are sending):\n\n|Name|Description|\n|---|---|\n|`consumer_key`|Your consumer key|\n|`consumer_secret`|Your consumer secret|\n|`access_token`|Your access token|\n|`token_secret`|Your access token secret|\n|`bearer_token`|Your bearer token|\n",
+    "source": "collection",
+    "endpoint": "",
+    "method": "",
+    "category": "root",
+    "metadata": {
+      "type": "collection_overview"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet\nMethod: GET\nPath: /2/tweets/:id\n\nThis endpoint returns details about the Tweet specified by the requested ID.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/lookup/api-reference/get-tweets-id) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet\nQuery Parameters:\n- tweet.fields: Comma-separated list of fields for the Tweet object.\n\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,reply_settings,source,text,withheld\n\nDefault values:\nid,text\n\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n\n- expansions: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAllowed values: attachments.poll_ids,attachments.media_keys,author_id,geo.place_id,in_reply_to_user_id,referenced_tweets.id,entities.mentions.username,referenced_tweets.id.author_id\n\nDefault values: none\n- media.fields: Comma-separated list of fields for the media object. Expansion required.\n\nAllowed values:\nduration_ms,height,media_key,non_public_metrics,organic_metrics,preview_image_url,promoted_metrics,public_metrics,type,url,width\n\nDefault values:\nmedia_key,type\n\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n- place.fields: Comma-separated list of fields for the place object. Expansion required.\n\nAllowed values:\ncontained_within,country,country_code,full_name,geo,id,name,place_type\n\nDefault values:\nid,full_name\n- poll.fields: Comma-separated list of fields for the poll object. Expansion required.\n\nAllowed values:\nduration_minutes,end_datetime,id,options,voting_status\n\nDefault values:\nid, options\n- user.fields: Comma-separated list of fields for the user object. Expansion required.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n",
+    "source": "query_parameters",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet\nResponse Example (200 Success - Request Tweet fields):\n{\n    \"data\": {\n        \"author_id\": \"2244994945\",\n        \"created_at\": \"2020-06-24T16:28:14.000Z\",\n        \"entities\": {\n            \"urls\": [\n                {\n                    \"start\": 140,\n                    \"end\": 163,\n                    \"url\": \"https://t.co/IKM3zo6ngu\",\n                    \"expanded_url\": \"https://blog.twitter.com/developer/en_us/topics/tips/2020/how-to-analyze-the-sentiment-of-your-own-tweets.html\",\n                    \"display_url\": \"blog.twitter.com/developer/en_u\u2026\",\n                    \"images\": [\n                        {\n                            \"url\": \"https://pbs.twimg.com/news_img/1275828115110060033/WIbBrSld?format=jpg&name=orig\",\n                            \"width\": 1600,\n                            \"height\": 600\n                        },\n                        {\n                            \"url\": \"https://pbs.twimg.com/news_img/1275828115110060033/WIbBrSld?format=jpg&name=150x150\",\n                            \"width\": 150,\n                 ",
+    "source": "response",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "response_example",
+      "response_name": "200 Success - Request Tweet fields"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet\nResponse Example (200 Success - Request Media Fields):\n{\n    \"data\": {\n        \"attachments\": {\n            \"media_keys\": [\n                \"13_1263145212760805376\"\n            ]\n        },\n        \"author_id\": \"783214\",\n        \"created_at\": \"2020-05-20T16:31:15.000Z\",\n        \"entities\": {\n            \"urls\": [\n                {\n                    \"start\": 154,\n                    \"end\": 177,\n                    \"url\": \"https://t.co/pV53mvjAVT\",\n                    \"expanded_url\": \"https://twitter.com/Twitter/status/1263145271946551300/video/1\",\n                    \"display_url\": \"pic.twitter.com/pV53mvjAVT\"\n                }\n            ]\n        },\n        \"id\": \"1263145271946551300\",\n        \"lang\": \"en\",\n        \"possibly_sensitive\": false,\n        \"source\": \"Sprinklr\",\n        \"text\": \"Testing, testing...\\n\\nA new way to have a convo with exactly who you want. We\u2019re starting with a small % globally, so keep your \ud83d\udc40 out to see it in action. https://t.co/pV53mvjAVT\"\n    },\n    \"includes\": {\n        \"media\": [\n            {\n           ",
+    "source": "response",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "response_example",
+      "response_name": "200 Success - Request Media Fields"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet\nResponse Example (200 Success - Request Poll Fields):\n{\n    \"data\": {\n        \"attachments\": {\n            \"poll_ids\": [\n                \"1199786642468413448\"\n            ]\n        },\n        \"id\": \"1199786642791452673\",\n        \"text\": \"C#\"\n    },\n    \"includes\": {\n        \"polls\": [\n            {\n                \"duration_minutes\": 1440,\n                \"end_datetime\": \"2019-11-28T20:26:41.000Z\",\n                \"id\": \"1199786642468413448\",\n                \"options\": [\n                    {\n                        \"position\": 1,\n                        \"label\": \"\u201cC Sharp\u201d\",\n                        \"votes\": 795\n                    },\n                    {\n                        \"position\": 2,\n                        \"label\": \"\u201cC Hashtag\u201d\",\n                        \"votes\": 156\n                    }\n                ],\n                \"voting_status\": \"closed\"\n            }\n        ]\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "response_example",
+      "response_name": "200 Success - Request Poll Fields"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet\nResponse Example (200 Success - Request Place Fields):\n{\n    \"data\": {\n        \"geo\": {\n            \"place_id\": \"01a9a39529b27f36\"\n        },\n        \"id\": \"1136017751028449283\",\n        \"text\": \"We\u2019re getting ready to #TapIntoTwitter with our NYC developer community! See you soon @TwitterNYC https://t.co/5rEn5dhsAq\"\n    },\n    \"includes\": {\n        \"places\": [\n            {\n                \"country\": \"United States\",\n                \"country_code\": \"US\",\n                \"full_name\": \"Manhattan, NY\",\n                \"geo\": {\n                    \"type\": \"Feature\",\n                    \"bbox\": [\n                        -74.026675,\n                        40.683935,\n                        -73.910408,\n                        40.877483\n                    ],\n                    \"properties\": {}\n                },\n                \"id\": \"01a9a39529b27f36\",\n                \"name\": \"Manhattan\",\n                \"place_type\": \"city\"\n            }\n        ]\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "response_example",
+      "response_name": "200 Success - Request Place Fields"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet\nResponse Example (200 Success - Default Payload (No additonal fields requested)):\n{\n    \"data\": {\n        \"id\": \"20\",\n        \"text\": \"just setting up my twttr\"\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "response_example",
+      "response_name": "200 Success - Default Payload (No additonal fields requested)"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet\nResponse Example (429 Rate Limit Exceeded):\nRate limit exceeded\n",
+    "source": "response",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "response_example",
+      "response_name": "429 Rate Limit Exceeded"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet\nResponse Example (200 Success - Deleted Tweet):\n{\n    \"errors\": [\n        {\n            \"detail\": \"Could not find tweet with id: [1276230436478386177].\",\n            \"title\": \"Not Found Error\",\n            \"resource_type\": \"tweet\",\n            \"parameter\": \"id\",\n            \"value\": \"1276230436478386177\",\n            \"type\": \"https://api.twitter.com/2/problems/resource-not-found\"\n        }\n    ]\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "response_example",
+      "response_name": "200 Success - Deleted Tweet"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet Usercontext\nMethod: GET\nPath: /2/tweets/:id\n\nThis endpoint returns details about the Tweet specified by the requested ID.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/lookup/api-reference/get-tweets-id) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet Usercontext",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet Usercontext\nQuery Parameters:\n- tweet.fields: Comma-separated list of fields for the Tweet object.\n\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,reply_settings,source,text,withheld\n\nDefault values:\nid,text\n\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n\n- expansions: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAllowed values: attachments.poll_ids,attachments.media_keys,author_id,geo.place_id,in_reply_to_user_id,referenced_tweets.id,entities.mentions.username,referenced_tweets.id.author_id\n\nDefault values: none\n- media.fields: Comma-separated list of fields for the media object. Expansion required.\n\nAllowed values:\nduration_ms,height,media_key,non_public_metrics,organic_metrics,preview_image_url,promoted_metrics,public_metrics,type,url,width\n\nDefault values:\nmedia_key,type\n\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n- place.fields: Comma-separated list of fields for the place object. Expansion required.\n\nAllowed values:\ncontained_within,country,country_code,full_name,geo,id,name,place_type\n\nDefault values:\nid,full_name\n- poll.fields: Comma-separated list of fields for the poll object. Expansion required.\n\nAllowed values:\nduration_minutes,end_datetime,id,options,voting_status\n\nDefault values:\nid, options\n- user.fields: Comma-separated list of fields for the user object. Expansion required.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n",
+    "source": "query_parameters",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet Usercontext",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet Usercontext\nResponse Example (200 Success - Default Payload (No additonal fields requested)):\n{\n    \"data\": {\n        \"id\": \"20\",\n        \"text\": \"just setting up my twttr\"\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet Usercontext",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "response_example",
+      "response_name": "200 Success - Default Payload (No additonal fields requested)"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet Usercontext\nResponse Example (429 Rate Limit Exceeded):\nRate limit exceeded\n",
+    "source": "response",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet Usercontext",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "response_example",
+      "response_name": "429 Rate Limit Exceeded"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet Usercontext\nResponse Example (200 Success - Request Place Fields):\n{\n    \"data\": {\n        \"geo\": {\n            \"place_id\": \"01a9a39529b27f36\"\n        },\n        \"id\": \"1136017751028449283\",\n        \"text\": \"We\u2019re getting ready to #TapIntoTwitter with our NYC developer community! See you soon @TwitterNYC https://t.co/5rEn5dhsAq\"\n    },\n    \"includes\": {\n        \"places\": [\n            {\n                \"country\": \"United States\",\n                \"country_code\": \"US\",\n                \"full_name\": \"Manhattan, NY\",\n                \"geo\": {\n                    \"type\": \"Feature\",\n                    \"bbox\": [\n                        -74.026675,\n                        40.683935,\n                        -73.910408,\n                        40.877483\n                    ],\n                    \"properties\": {}\n                },\n                \"id\": \"01a9a39529b27f36\",\n                \"name\": \"Manhattan\",\n                \"place_type\": \"city\"\n            }\n        ]\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet Usercontext",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "response_example",
+      "response_name": "200 Success - Request Place Fields"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet Usercontext\nResponse Example (200 Success - Request Poll Fields):\n{\n    \"data\": {\n        \"attachments\": {\n            \"poll_ids\": [\n                \"1199786642468413448\"\n            ]\n        },\n        \"id\": \"1199786642791452673\",\n        \"text\": \"C#\"\n    },\n    \"includes\": {\n        \"polls\": [\n            {\n                \"duration_minutes\": 1440,\n                \"end_datetime\": \"2019-11-28T20:26:41.000Z\",\n                \"id\": \"1199786642468413448\",\n                \"options\": [\n                    {\n                        \"position\": 1,\n                        \"label\": \"\u201cC Sharp\u201d\",\n                        \"votes\": 795\n                    },\n                    {\n                        \"position\": 2,\n                        \"label\": \"\u201cC Hashtag\u201d\",\n                        \"votes\": 156\n                    }\n                ],\n                \"voting_status\": \"closed\"\n            }\n        ]\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet Usercontext",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "response_example",
+      "response_name": "200 Success - Request Poll Fields"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet Usercontext\nResponse Example (200 Success - Deleted Tweet):\n{\n    \"errors\": [\n        {\n            \"detail\": \"Could not find tweet with id: [1276230436478386177].\",\n            \"title\": \"Not Found Error\",\n            \"resource_type\": \"tweet\",\n            \"parameter\": \"id\",\n            \"value\": \"1276230436478386177\",\n            \"type\": \"https://api.twitter.com/2/problems/resource-not-found\"\n        }\n    ]\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet Usercontext",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "response_example",
+      "response_name": "200 Success - Deleted Tweet"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet Usercontext\nResponse Example (200 Success - Request Media Fields):\n{\n    \"data\": {\n        \"attachments\": {\n            \"media_keys\": [\n                \"13_1263145212760805376\"\n            ]\n        },\n        \"author_id\": \"783214\",\n        \"created_at\": \"2020-05-20T16:31:15.000Z\",\n        \"entities\": {\n            \"urls\": [\n                {\n                    \"start\": 154,\n                    \"end\": 177,\n                    \"url\": \"https://t.co/pV53mvjAVT\",\n                    \"expanded_url\": \"https://twitter.com/Twitter/status/1263145271946551300/video/1\",\n                    \"display_url\": \"pic.twitter.com/pV53mvjAVT\"\n                }\n            ]\n        },\n        \"id\": \"1263145271946551300\",\n        \"lang\": \"en\",\n        \"possibly_sensitive\": false,\n        \"source\": \"Sprinklr\",\n        \"text\": \"Testing, testing...\\n\\nA new way to have a convo with exactly who you want. We\u2019re starting with a small % globally, so keep your \ud83d\udc40 out to see it in action. https://t.co/pV53mvjAVT\"\n    },\n    \"includes\": {\n        \"media\": [\n            {\n           ",
+    "source": "response",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet Usercontext",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "response_example",
+      "response_name": "200 Success - Request Media Fields"
+    }
+  },
+  {
+    "content": "Endpoint: Single Tweet Usercontext\nResponse Example (200 Success - Request Tweet fields):\n{\n    \"data\": {\n        \"author_id\": \"2244994945\",\n        \"created_at\": \"2020-06-24T16:28:14.000Z\",\n        \"entities\": {\n            \"urls\": [\n                {\n                    \"start\": 140,\n                    \"end\": 163,\n                    \"url\": \"https://t.co/IKM3zo6ngu\",\n                    \"expanded_url\": \"https://blog.twitter.com/developer/en_us/topics/tips/2020/how-to-analyze-the-sentiment-of-your-own-tweets.html\",\n                    \"display_url\": \"blog.twitter.com/developer/en_u\u2026\",\n                    \"images\": [\n                        {\n                            \"url\": \"https://pbs.twimg.com/news_img/1275828115110060033/WIbBrSld?format=jpg&name=orig\",\n                            \"width\": 1600,\n                            \"height\": 600\n                        },\n                        {\n                            \"url\": \"https://pbs.twimg.com/news_img/1275828115110060033/WIbBrSld?format=jpg&name=150x150\",\n                            \"width\": 150,\n                 ",
+    "source": "response",
+    "endpoint": "/2/tweets/:id",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Single Tweet Usercontext",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "response_example",
+      "response_name": "200 Success - Request Tweet fields"
+    }
+  },
+  {
+    "content": "Endpoint: Multiple Tweets\nMethod: GET\nPath: /2/tweets?ids=\n\nThis endpoint returns details about up to 100 Tweets specified by the requested IDs. \n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/lookup/api-reference/get-tweets) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/tweets?ids=",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Multiple Tweets",
+      "url": "https://api.twitter.com/2/tweets?ids=",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Multiple Tweets\nQuery Parameters:\n- ids: Required. Enter up to 100 comma-separated Tweet IDs.\n- tweet.fields: Comma-separated list of fields for the Tweet object.\n\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,reply_settings,source,text,withheld\n\nDefault values:\nid,text\n\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n\n- expansions: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAllowed values: attachments.poll_ids,attachments.media_keys,author_id,geo.place_id,in_reply_to_user_id,referenced_tweets.id,entities.mentions.username,referenced_tweets.id.author_id\n\nDefault values: none\n- media.fields: Comma-separated list of fields for the media object. Expansion required.\n\nAllowed values:\nduration_ms,height,media_key,non_public_metrics,organic_metrics,preview_image_url,promoted_metrics,public_metrics,type,url,width\n\nDefault values:\nmedia_key,type\n\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n- place.fields: Comma-separated list of fields for the place object. Expansion required.\n\nAllowed values:\ncontained_within,country,country_code,full_name,geo,id,name,place_type\n\nDefault values:\nid,full_name\n- poll.fields: Comma-separated list of fields for the poll object. Expansion required.\n\nAllowed values:\nduration_minutes,end_datetime,id,options,voting_status\n\nDefault values:\nid, options\n- user.fields: Comma-separated list of fields for the user object. Expansion required.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n",
+    "source": "query_parameters",
+    "endpoint": "/2/tweets?ids=",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Multiple Tweets",
+      "url": "https://api.twitter.com/2/tweets?ids=",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Multiple Tweets\nResponse Example (200 Success - Multiple Tweets Default Payload):\n{\n    \"data\": [\n        {\n            \"id\": \"20\",\n            \"text\": \"just setting up my twttr\"\n        },\n        {\n            \"id\": \"1276501058211262464\",\n            \"text\": \"Add new voices and conversations to your Timeline using Lists.\\n\\nYou can now:\\n\ud83d\udc49 make a List\\n\ud83d\udc49 discover new Lists\\n\ud83d\udc49 follow a List\\n\ud83d\udc49 Tweet a List\\nhttps://t.co/BabQnqOX4r https://t.co/ATG2vi3Dxf\"\n        },\n        {\n            \"id\": \"1275244210439028736\",\n            \"text\": \"Need to follow what\u2019s happening in real time? Change your timeline to show latest Tweets instead of top Tweets. https://t.co/dpI2lRmj9F\"\n        },\n        {\n            \"id\": \"1274087695145332736\",\n            \"text\": \"\ud83d\udccd Oakland\\n\ud83d\udde3\ufe0f @YoliZama https://t.co/lcGDLzAJIn\"\n        },\n        {\n            \"id\": \"1274087694105075714\",\n            \"text\": \"\ud83d\udccd New York City\\n\ud83d\udde3\ufe0f @Afrikkana95 https://t.co/tEfs27p7xu\"\n        },\n        {\n            \"id\": \"1274087692003770368\",\n            \"text\": \"\ud83d\udccd Chicago\\n\ud83d\udde3\ufe0f @JoshuaKissi https://t.co/ZeD3X",
+    "source": "response",
+    "endpoint": "/2/tweets?ids=",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Multiple Tweets",
+      "url": "https://api.twitter.com/2/tweets?ids=",
+      "type": "response_example",
+      "response_name": "200 Success - Multiple Tweets Default Payload"
+    }
+  },
+  {
+    "content": "Endpoint: Multiple Tweets\nResponse Example (400 Bad Request - Too Many Tweets):\n{\n    \"errors\": [\n        {\n            \"parameters\": {\n                \"ids\": [\n                    \"20,1276230436478386177,1276501058211262464,1275244210439028736,1274087695145332736,1274087694105075714,1274087692003770368,1274087690758090752,1274087689487134720,1274087688321200128,1274087687469715457,1274034244700930049,1274025734990897152,1276440670631124993,1276426779796750338,1276420300641406976,1276346768490328064,1276301871515222017,1276175944105865216,1276172826764926976,1276172649299763200,1276171938449121280,1276171724111765504,1276171627386957824,1276170528387035136,1276168667517071361,1276048583557394432,1276035881992740864,1276009123876749312,1276009123620851712,1275981562811527170,1275930077927141376,1275832645574733824,1275817073755611136,1275816972459012101,1275806248525389824,1275806002307231744,1275805935659700225,1275805533690138630,1275628222818877440,1275506262327918599,1275490500108259329,1275451488102256645,1275451397459243009,1275332886015520768,127532741261661",
+    "source": "response",
+    "endpoint": "/2/tweets?ids=",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Multiple Tweets",
+      "url": "https://api.twitter.com/2/tweets?ids=",
+      "type": "response_example",
+      "response_name": "400 Bad Request - Too Many Tweets"
+    }
+  },
+  {
+    "content": "Endpoint: Multiple Tweets\nResponse Example (200 Success - 1 Deleted, 1 Valid Tweet):\n{\n    \"data\": [\n        {\n            \"id\": \"20\",\n            \"text\": \"just setting up my twttr\"\n        }\n    ],\n    \"errors\": [\n        {\n            \"detail\": \"Could not find tweet with ids: [1276230436478386177].\",\n            \"title\": \"Not Found Error\",\n            \"resource_type\": \"tweet\",\n            \"parameter\": \"ids\",\n            \"value\": \"1276230436478386177\",\n            \"type\": \"https://api.twitter.com/2/problems/resource-not-found\"\n        }\n    ]\n}",
+    "source": "response",
+    "endpoint": "/2/tweets?ids=",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Multiple Tweets",
+      "url": "https://api.twitter.com/2/tweets?ids=",
+      "type": "response_example",
+      "response_name": "200 Success - 1 Deleted, 1 Valid Tweet"
+    }
+  },
+  {
+    "content": "Endpoint: Multiple Tweets\nResponse Example (429 Rate Limit Exceeded - Multiple Tweets):\nRate limit exceeded\n",
+    "source": "response",
+    "endpoint": "/2/tweets?ids=",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Multiple Tweets",
+      "url": "https://api.twitter.com/2/tweets?ids=",
+      "type": "response_example",
+      "response_name": "429 Rate Limit Exceeded - Multiple Tweets"
+    }
+  },
+  {
+    "content": "Endpoint: Multiple Tweets\nResponse Example (200 Success - Multiple Tweets with Tweet Fields):\n{\n    \"data\": [\n        {\n            \"author_id\": \"12\",\n            \"conversation_id\": \"20\",\n            \"created_at\": \"2006-03-21T20:50:14.000Z\",\n            \"id\": \"20\",\n            \"text\": \"just setting up my twttr\"\n        },\n        {\n            \"attachments\": {\n                \"media_keys\": [\n                    \"16_1276500934466703361\"\n                ]\n            },\n            \"author_id\": \"783214\",\n            \"conversation_id\": \"1276501058211262464\",\n            \"created_at\": \"2020-06-26T13:02:23.000Z\",\n            \"entities\": {\n                \"urls\": [\n                    {\n                        \"start\": 143,\n                        \"end\": 166,\n                        \"url\": \"https://t.co/BabQnqOX4r\",\n                        \"expanded_url\": \"https://twitter.com/i/lists/suggested\",\n                        \"display_url\": \"twitter.com/i/lists/sugges\u2026\"\n                    },\n                    {\n                        \"start\": 167,\n                        \"end\": 190,\n   ",
+    "source": "response",
+    "endpoint": "/2/tweets?ids=",
+    "method": "GET",
+    "category": "Tweet Lookup",
+    "metadata": {
+      "name": "Multiple Tweets",
+      "url": "https://api.twitter.com/2/tweets?ids=",
+      "type": "response_example",
+      "response_name": "200 Success - Multiple Tweets with Tweet Fields"
+    }
+  },
+  {
+    "content": "Endpoint: User by ID\nMethod: GET\nPath: /2/users/:id\n\nThis endpoint returns details about a user by ID. \n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/users/lookup/api-reference/get-users-id) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "User by ID",
+      "url": "https://api.twitter.com/2/users/:id",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: User by ID\nQuery Parameters:\n- user.fields: Comma-separated fields for the user object.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n- expansions: Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAllowed value:\npinned_tweet_id\n\nDefault value: none\n- tweet.fields: Comma-separated list of fields for the Tweet object. Expansion required.\n\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,reply_settings,source,text,withheld\n\nDefault values:\nid,text\n\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n",
+    "source": "query_parameters",
+    "endpoint": "/2/users/:id",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "User by ID",
+      "url": "https://api.twitter.com/2/users/:id",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: User by ID\nResponse Example (200 Success - Request Fields for User and Expanded Pinned Tweet):\n{\n    \"data\": {\n        \"created_at\": \"2013-12-14T04:35:55.000Z\",\n        \"description\": \"The voice of Twitter's #DevRel team, and your official source for updates, news, & events about Twitter's API. \\n\\n#BlackLivesMatter\",\n        \"entities\": {\n            \"url\": {\n                \"urls\": [\n                    {\n                        \"start\": 0,\n                        \"end\": 23,\n                        \"url\": \"https://t.co/3ZX3TNiZCY\",\n                        \"expanded_url\": \"https://developer.twitter.com/en/community\",\n                        \"display_url\": \"developer.twitter.com/en/community\"\n                    }\n                ]\n            },\n            \"description\": {\n                \"hashtags\": [\n                    {\n                        \"start\": 23,\n                        \"end\": 30,\n                        \"tag\": \"DevRel\"\n                    },\n                    {\n                        \"start\": 113,\n                        \"end\": 130,\n                        \"t",
+    "source": "response",
+    "endpoint": "/2/users/:id",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "User by ID",
+      "url": "https://api.twitter.com/2/users/:id",
+      "type": "response_example",
+      "response_name": "200 Success - Request Fields for User and Expanded Pinned Tweet"
+    }
+  },
+  {
+    "content": "Endpoint: User by ID\nResponse Example (200 Success - Default Payload):\n{\n    \"data\": {\n        \"id\": \"2244994945\",\n        \"name\": \"Twitter Dev\",\n        \"username\": \"TwitterDev\"\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/users/:id",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "User by ID",
+      "url": "https://api.twitter.com/2/users/:id",
+      "type": "response_example",
+      "response_name": "200 Success - Default Payload"
+    }
+  },
+  {
+    "content": "Endpoint: User by ID\nResponse Example (200 Success - User Not Found):\n{\n    \"errors\": [\n        {\n            \"detail\": \"Could not find user with id: [2244994946].\",\n            \"title\": \"Not Found Error\",\n            \"resource_type\": \"user\",\n            \"parameter\": \"id\",\n            \"value\": \"2244994946\",\n            \"type\": \"https://api.twitter.com/2/problems/resource-not-found\"\n        }\n    ]\n}",
+    "source": "response",
+    "endpoint": "/2/users/:id",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "User by ID",
+      "url": "https://api.twitter.com/2/users/:id",
+      "type": "response_example",
+      "response_name": "200 Success - User Not Found"
+    }
+  },
+  {
+    "content": "Endpoint: User by ID\nResponse Example (User by ID):\n{\n    \"data\": {\n        \"created_at\": \"2020-06-17T19:10:19.000Z\",\n        \"description\": \"\",\n        \"id\": \"1273332037970202626\",\n        \"name\": \"Clou\",\n        \"profile_image_url\": \"https://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png\",\n        \"protected\": true,\n        \"url\": \"\",\n        \"username\": \"Clou18829992\",\n        \"verified\": false\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/users/:id",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "User by ID",
+      "url": "https://api.twitter.com/2/users/:id",
+      "type": "response_example",
+      "response_name": "User by ID"
+    }
+  },
+  {
+    "content": "Endpoint: User by ID\nResponse Example (429 Rate Limit Exceeded):\nRate limit exceeded\n",
+    "source": "response",
+    "endpoint": "/2/users/:id",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "User by ID",
+      "url": "https://api.twitter.com/2/users/:id",
+      "type": "response_example",
+      "response_name": "429 Rate Limit Exceeded"
+    }
+  },
+  {
+    "content": "Endpoint: Users by ID\nMethod: GET\nPath: /2/users?ids=\n\nThis endpoint returns details about up to 100 users by ID. \n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/users/lookup/api-reference/get-users) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users?ids=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by ID",
+      "url": "https://api.twitter.com/2/users?ids=",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Users by ID\nQuery Parameters:\n- ids: Required. Enter up to 100 comma-separated user IDs.\n- user.fields: Comma-separated fields for the user object.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n- expansions: Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAllowed value:\npinned_tweet_id\n\nDefault value: none\n- tweet.fields: Comma-separated list of fields for the Tweet object. Expansion required.\n\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,reply_settings,source,text,withheld\n\nDefault values:\nid,text\n\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n",
+    "source": "query_parameters",
+    "endpoint": "/2/users?ids=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by ID",
+      "url": "https://api.twitter.com/2/users?ids=",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Users by ID\nResponse Example (200 Success - Default Payload):\n{\n    \"data\": [\n        {\n            \"id\": \"783214\",\n            \"name\": \"Twitter\",\n            \"username\": \"Twitter\"\n        },\n        {\n            \"id\": \"2244994945\",\n            \"name\": \"Twitter Dev\",\n            \"username\": \"TwitterDev\"\n        },\n        {\n            \"id\": \"6253282\",\n            \"name\": \"Twitter API\",\n            \"username\": \"TwitterAPI\"\n        },\n        {\n            \"id\": \"495309159\",\n            \"name\": \"Twitter New York City\",\n            \"username\": \"TwitterNYC\"\n        },\n        {\n            \"id\": \"172020392\",\n            \"name\": \"Twitter San Francisco\",\n            \"username\": \"TwitterSF\"\n        },\n        {\n            \"id\": \"95731075\",\n            \"name\": \"Twitter Safety\",\n            \"username\": \"TwitterSafety\"\n        },\n        {\n            \"id\": \"2548985366\",\n            \"name\": \"Twitter Blackbirds\",\n            \"username\": \"Blackbirds\"\n        },\n        {\n            \"id\": \"277761722\",\n            \"name\": \"Twitter UK\",\n            \"usernam",
+    "source": "response",
+    "endpoint": "/2/users?ids=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by ID",
+      "url": "https://api.twitter.com/2/users?ids=",
+      "type": "response_example",
+      "response_name": "200 Success - Default Payload"
+    }
+  },
+  {
+    "content": "Endpoint: Users by ID\nResponse Example (400 Bad Request - Too Many Users):\n{\n    \"errors\": [\n        {\n            \"parameters\": {\n                \"ids\": [\n                    \"783214,2244994945,6253282,495309159,172020392,95731075,2548985366,277761722,17874544,300392950,87532773,372575989,3260518932,121291606,158079127,3282859598,103770785,586198217,216531294,1526228120,222953824,1603818258,2548979088,2244983430,1347713256,376825877,6844292,738118115595165697,738118487122419712,218984871,2550997820,1159458169,2296297326,234489024,3873936134,2228891959,791978718,427475002,1194267639100723200,1168976680867762177,905409822,738115375477362688,88723966,1049385226424786944,284201599,1705676064,2861317614,3873965293,1244731491088809984,4172587277,717465714357972992,862314223,2551000568,2548977510,1159274324,783214,2244994945,6253282,495309159,172020392,95731075,2548985366,277761722,17874544,300392950,87532773,372575989,3260518932,121291606,158079127,3282859598,103770785,586198217,216531294,1526228120,222953824,1603818258,2548979088,2244983430,1347713256,376825877,6",
+    "source": "response",
+    "endpoint": "/2/users?ids=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by ID",
+      "url": "https://api.twitter.com/2/users?ids=",
+      "type": "response_example",
+      "response_name": "400 Bad Request - Too Many Users"
+    }
+  },
+  {
+    "content": "Endpoint: Users by ID\nResponse Example (200 Success - Multiple Users, 1 Not Found):\n{\n    \"data\": [\n        {\n            \"id\": \"12\",\n            \"name\": \"jack\",\n            \"username\": \"jack\"\n        },\n        {\n            \"id\": \"2244994945\",\n            \"name\": \"Twitter Dev\",\n            \"username\": \"TwitterDev\"\n        }\n    ],\n    \"errors\": [\n        {\n            \"detail\": \"Could not find user with ids: [2244994946].\",\n            \"title\": \"Not Found Error\",\n            \"resource_type\": \"user\",\n            \"parameter\": \"ids\",\n            \"value\": \"2244994946\",\n            \"type\": \"https://api.twitter.com/2/problems/resource-not-found\"\n        }\n    ]\n}",
+    "source": "response",
+    "endpoint": "/2/users?ids=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by ID",
+      "url": "https://api.twitter.com/2/users?ids=",
+      "type": "response_example",
+      "response_name": "200 Success - Multiple Users, 1 Not Found"
+    }
+  },
+  {
+    "content": "Endpoint: Users by ID\nResponse Example (200 Success - Request User Fields):\n{\n    \"data\": [\n        {\n            \"created_at\": \"2007-02-20T14:35:54.000Z\",\n            \"description\": \"#BlackTransLivesMatter\\n#BlackLivesMatter\",\n            \"entities\": {\n                \"url\": {\n                    \"urls\": [\n                        {\n                            \"start\": 0,\n                            \"end\": 23,\n                            \"url\": \"https://t.co/TAXQpspyHn\",\n                            \"expanded_url\": \"https://about.twitter.com/\",\n                            \"display_url\": \"about.twitter.com\"\n                        }\n                    ]\n                },\n                \"description\": {\n                    \"hashtags\": [\n                        {\n                            \"start\": 0,\n                            \"end\": 22,\n                            \"tag\": \"BlackTransLivesMatter\"\n                        },\n                        {\n                            \"start\": 23,\n                            \"end\": 40,\n                            \"tag",
+    "source": "response",
+    "endpoint": "/2/users?ids=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by ID",
+      "url": "https://api.twitter.com/2/users?ids=",
+      "type": "response_example",
+      "response_name": "200 Success - Request User Fields"
+    }
+  },
+  {
+    "content": "Endpoint: Users by ID\nResponse Example (200 Success - Request User and Expanded Pinned Tweet Fields):\n{\n    \"data\": [\n        {\n            \"created_at\": \"2007-02-20T14:35:54.000Z\",\n            \"description\": \"#BlackTransLivesMatter\\n#BlackLivesMatter\",\n            \"entities\": {\n                \"url\": {\n                    \"urls\": [\n                        {\n                            \"start\": 0,\n                            \"end\": 23,\n                            \"url\": \"https://t.co/TAXQpspyHn\",\n                            \"expanded_url\": \"https://about.twitter.com/\",\n                            \"display_url\": \"about.twitter.com\"\n                        }\n                    ]\n                },\n                \"description\": {\n                    \"hashtags\": [\n                        {\n                            \"start\": 0,\n                            \"end\": 22,\n                            \"tag\": \"BlackTransLivesMatter\"\n                        },\n                        {\n                            \"start\": 23,\n                            \"end\": 40,\n                            \"tag",
+    "source": "response",
+    "endpoint": "/2/users?ids=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by ID",
+      "url": "https://api.twitter.com/2/users?ids=",
+      "type": "response_example",
+      "response_name": "200 Success - Request User and Expanded Pinned Tweet Fields"
+    }
+  },
+  {
+    "content": "Endpoint: User by Username\nMethod: GET\nPath: /2/users/by/username/:username\n\nThis endpoint returns details about a user by username. \n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/users/lookup/api-reference/get-users-by-username-username) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/by/username/:username",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "User by Username",
+      "url": "https://api.twitter.com/2/users/by/username/:username",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: User by Username\nQuery Parameters:\n- user.fields: Comma-separated fields for the user object.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n- expansions: Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAllowed value:\npinned_tweet_id\n\nDefault value: none\n- tweet.fields: Comma-separated list of fields for the Tweet object. Expansion required.\n\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,source,text,withheld\n\nDefault values:\nid,text\n\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n",
+    "source": "query_parameters",
+    "endpoint": "/2/users/by/username/:username",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "User by Username",
+      "url": "https://api.twitter.com/2/users/by/username/:username",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: User by Username\nResponse Example (429 Rate Limit Exceeded):\nRate limit exceeded\n",
+    "source": "response",
+    "endpoint": "/2/users/by/username/:username",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "User by Username",
+      "url": "https://api.twitter.com/2/users/by/username/:username",
+      "type": "response_example",
+      "response_name": "429 Rate Limit Exceeded"
+    }
+  },
+  {
+    "content": "Endpoint: User by Username\nResponse Example (200 Success - Default Payload):\n{\n    \"data\": {\n        \"id\": \"2244994945\",\n        \"name\": \"Twitter Dev\",\n        \"username\": \"TwitterDev\"\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/users/by/username/:username",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "User by Username",
+      "url": "https://api.twitter.com/2/users/by/username/:username",
+      "type": "response_example",
+      "response_name": "200 Success - Default Payload"
+    }
+  },
+  {
+    "content": "Endpoint: User by Username\nResponse Example (200 Success - Request Fields for User and Expanded Pinned Tweet):\n{\n    \"data\": {\n        \"created_at\": \"2013-12-14T04:35:55.000Z\",\n        \"description\": \"The voice of Twitter's #DevRel team, and your official source for updates, news, & events about Twitter's API. \\n\\n#BlackLivesMatter\",\n        \"entities\": {\n            \"url\": {\n                \"urls\": [\n                    {\n                        \"start\": 0,\n                        \"end\": 23,\n                        \"url\": \"https://t.co/3ZX3TNiZCY\",\n                        \"expanded_url\": \"https://developer.twitter.com/en/community\",\n                        \"display_url\": \"developer.twitter.com/en/community\"\n                    }\n                ]\n            },\n            \"description\": {\n                \"hashtags\": [\n                    {\n                        \"start\": 23,\n                        \"end\": 30,\n                        \"tag\": \"DevRel\"\n                    },\n                    {\n                        \"start\": 113,\n                        \"end\": 130,\n                        \"t",
+    "source": "response",
+    "endpoint": "/2/users/by/username/:username",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "User by Username",
+      "url": "https://api.twitter.com/2/users/by/username/:username",
+      "type": "response_example",
+      "response_name": "200 Success - Request Fields for User and Expanded Pinned Tweet"
+    }
+  },
+  {
+    "content": "Endpoint: User by Username\nResponse Example (200 Success - User Not Found):\n{\n    \"errors\": [\n        {\n            \"detail\": \"Could not find user with username: [TwitterDec].\",\n            \"title\": \"Not Found Error\",\n            \"resource_type\": \"user\",\n            \"parameter\": \"username\",\n            \"value\": \"TwitterDec\",\n            \"type\": \"https://api.twitter.com/2/problems/resource-not-found\"\n        }\n    ]\n}",
+    "source": "response",
+    "endpoint": "/2/users/by/username/:username",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "User by Username",
+      "url": "https://api.twitter.com/2/users/by/username/:username",
+      "type": "response_example",
+      "response_name": "200 Success - User Not Found"
+    }
+  },
+  {
+    "content": "Endpoint: Users by Username\nMethod: GET\nPath: /2/users/by?usernames=\n\nThis endpoint returns details about up to 100 users specified by username. \n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/users/lookup/api-reference/get-users-by) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/by?usernames=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by Username",
+      "url": "https://api.twitter.com/2/users/by?usernames=",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Users by Username\nQuery Parameters:\n- usernames: Required. Enter up to 100 comma-separated usernames.\n- user.fields: Comma-separated fields for the user object.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n- expansions: Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAllowed value:\npinned_tweet_id\n\nDefault value: none\n- tweet.fields: Comma-separated list of fields for the Tweet object. Expansion required.\n\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,reply_settings,source,text,withheld\n\nDefault values:\nid,text\n\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n",
+    "source": "query_parameters",
+    "endpoint": "/2/users/by?usernames=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by Username",
+      "url": "https://api.twitter.com/2/users/by?usernames=",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Users by Username\nResponse Example (200 Success - Request Fields for Users and Expanded Pinned Tweet):\n{\n    \"data\": [\n        {\n            \"created_at\": \"2007-02-20T14:35:54.000Z\",\n            \"description\": \"Black queer lives matter.\\nBlack trans lives matter.\\n#BlackLivesMatter\",\n            \"entities\": {\n                \"url\": {\n                    \"urls\": [\n                        {\n                            \"start\": 0,\n                            \"end\": 23,\n                            \"url\": \"https://t.co/TAXQpspyHn\",\n                            \"expanded_url\": \"https://about.twitter.com/\",\n                            \"display_url\": \"about.twitter.com\"\n                        }\n                    ]\n                },\n                \"description\": {\n                    \"hashtags\": [\n                        {\n                            \"start\": 52,\n                            \"end\": 69,\n                            \"tag\": \"BlackLivesMatter\"\n                        }\n                    ]\n                }\n            },\n            \"id\": \"783214\",\n            \"location\": \"Every",
+    "source": "response",
+    "endpoint": "/2/users/by?usernames=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by Username",
+      "url": "https://api.twitter.com/2/users/by?usernames=",
+      "type": "response_example",
+      "response_name": "200 Success - Request Fields for Users and Expanded Pinned Tweet"
+    }
+  },
+  {
+    "content": "Endpoint: Users by Username\nResponse Example (200 Success - Request User Fields):\n{\n    \"data\": [\n        {\n            \"created_at\": \"2007-02-20T14:35:54.000Z\",\n            \"description\": \"Black queer lives matter.\\nBlack trans lives matter.\\n#BlackLivesMatter\",\n            \"entities\": {\n                \"url\": {\n                    \"urls\": [\n                        {\n                            \"start\": 0,\n                            \"end\": 23,\n                            \"url\": \"https://t.co/TAXQpspyHn\",\n                            \"expanded_url\": \"https://about.twitter.com/\",\n                            \"display_url\": \"about.twitter.com\"\n                        }\n                    ]\n                },\n                \"description\": {\n                    \"hashtags\": [\n                        {\n                            \"start\": 52,\n                            \"end\": 69,\n                            \"tag\": \"BlackLivesMatter\"\n                        }\n                    ]\n                }\n            },\n            \"id\": \"783214\",\n            \"location\": \"Every",
+    "source": "response",
+    "endpoint": "/2/users/by?usernames=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by Username",
+      "url": "https://api.twitter.com/2/users/by?usernames=",
+      "type": "response_example",
+      "response_name": "200 Success - Request User Fields"
+    }
+  },
+  {
+    "content": "Endpoint: Users by Username\nResponse Example (429 Rate Limit Exceeded):\nRate limit exceeded\n",
+    "source": "response",
+    "endpoint": "/2/users/by?usernames=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by Username",
+      "url": "https://api.twitter.com/2/users/by?usernames=",
+      "type": "response_example",
+      "response_name": "429 Rate Limit Exceeded"
+    }
+  },
+  {
+    "content": "Endpoint: Users by Username\nResponse Example (400 Bad Request - Too Many Users):\n{\n    \"errors\": [\n        {\n            \"parameters\": {\n                \"usernames\": [\n                    \"twitter,twitterdev,twitterapi,twitternyc,twittersf,twittersafety,blackbirds,twitteruk,twittersupport,twittersports,twitterdesign,twitternews,twittermoments,twitterbusiness,nonprofits,twittervideo,twitterindia,twittertv,twitterkorea,twitterdata,twittergov,twitterir,twitteralas,twittersg,twittercanada,twitteross,twittereng,twitterstripes,twitterasians,policy,twitterid,twittergovjp,ukmoments,twittercomms,twittergaming,twittermena,officialpartner,twitterbooks,twitterretweets,twitterable,twittersre,momentsindia,twitterseguro,twittermiami,terns,jointheflockjp,twitterfashnjp,momentses,twitterthailand,momentsbrasil,twittervideoin,twittermusicjp,twittermktlatam,jointheflockbr,twittersportsjp,twitter,twitterdev,twitterapi,twitternyc,twittersf,twittersafety,blackbirds,twitteruk,twittersupport,twittersports,twitterdesign,twitternews,twittermoments,twitterbusiness,nonprofits,twittervideo,twit",
+    "source": "response",
+    "endpoint": "/2/users/by?usernames=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by Username",
+      "url": "https://api.twitter.com/2/users/by?usernames=",
+      "type": "response_example",
+      "response_name": "400 Bad Request - Too Many Users"
+    }
+  },
+  {
+    "content": "Endpoint: Users by Username\nResponse Example (200 Success - Default Payload):\n{\n    \"data\": [\n        {\n            \"id\": \"783214\",\n            \"name\": \"Twitter\",\n            \"username\": \"Twitter\"\n        },\n        {\n            \"id\": \"2244994945\",\n            \"name\": \"Twitter Dev\",\n            \"username\": \"TwitterDev\"\n        },\n        {\n            \"id\": \"6253282\",\n            \"name\": \"Twitter API\",\n            \"username\": \"TwitterAPI\"\n        },\n        {\n            \"id\": \"495309159\",\n            \"name\": \"Twitter New York City\",\n            \"username\": \"TwitterNYC\"\n        },\n        {\n            \"id\": \"172020392\",\n            \"name\": \"Twitter San Francisco\",\n            \"username\": \"TwitterSF\"\n        },\n        {\n            \"id\": \"95731075\",\n            \"name\": \"Twitter Safety\",\n            \"username\": \"TwitterSafety\"\n        },\n        {\n            \"id\": \"2548985366\",\n            \"name\": \"Twitter Blackbirds\",\n            \"username\": \"Blackbirds\"\n        },\n        {\n            \"id\": \"277761722\",\n            \"name\": \"Twitter UK\",\n            \"usernam",
+    "source": "response",
+    "endpoint": "/2/users/by?usernames=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by Username",
+      "url": "https://api.twitter.com/2/users/by?usernames=",
+      "type": "response_example",
+      "response_name": "200 Success - Default Payload"
+    }
+  },
+  {
+    "content": "Endpoint: Users by Username\nResponse Example (200 Success - Some Users Not Found):\n{\n    \"data\": [\n        {\n            \"id\": \"495309159\",\n            \"name\": \"Twitter New York City\",\n            \"username\": \"TwitterNYC\"\n        },\n        {\n            \"id\": \"172020392\",\n            \"name\": \"Twitter San Francisco\",\n            \"username\": \"TwitterSF\"\n        },\n        {\n            \"id\": \"95731075\",\n            \"name\": \"Twitter Safety\",\n            \"username\": \"TwitterSafety\"\n        },\n        {\n            \"id\": \"2548985366\",\n            \"name\": \"Twitter Blackbirds\",\n            \"username\": \"Blackbirds\"\n        },\n        {\n            \"id\": \"277761722\",\n            \"name\": \"Twitter UK\",\n            \"username\": \"TwitterUK\"\n        },\n        {\n            \"id\": \"17874544\",\n            \"name\": \"Twitter Support\",\n            \"username\": \"TwitterSupport\"\n        },\n        {\n            \"id\": \"300392950\",\n            \"name\": \"Twitter Sports\",\n            \"username\": \"TwitterSports\"\n        },\n        {\n            \"id\": \"87532773\",\n            \"name\": \"Twitter Desi",
+    "source": "response",
+    "endpoint": "/2/users/by?usernames=",
+    "method": "GET",
+    "category": "User Lookup",
+    "metadata": {
+      "name": "Users by Username",
+      "url": "https://api.twitter.com/2/users/by?usernames=",
+      "type": "response_example",
+      "response_name": "200 Success - Some Users Not Found"
+    }
+  },
+  {
+    "content": "Endpoint: Followers of user ID\nMethod: GET\nPath: /2/users/:id/followers\n\nReturns a list of users who are followers of the specified user ID.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/users/follows/api-reference/get-users-id-followers) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/followers",
+    "method": "GET",
+    "category": "Follows",
+    "metadata": {
+      "name": "Followers of user ID",
+      "url": "https://api.twitter.com/2/users/:id/followers",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Followers of user ID\nQuery Parameters:\n- user.fields: Comma-separated fields for the user object.\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\nDefault values:\nid,name,username\n- expansions: Expansions enable requests to expand an ID into a full object in the includes response object.\nAllowed value:\npinned_tweet_id\nDefault value: none\n- tweet.fields: Comma-separated list of fields for the Tweet object. Expansion required.\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,source,text,withheld\nDefault values:\nid,text\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n- max_results: The maximum number of search results to be returned by a request.\nAllowed values: 10 through 5000.\nDefault value: 100\n- pagination_token: This parameter is used to get the next 'page' of results. The value used with the parameter is pulled directly from the response provided by the API, and should not be modified.\n",
+    "source": "query_parameters",
+    "endpoint": "/2/users/:id/followers",
+    "method": "GET",
+    "category": "Follows",
+    "metadata": {
+      "name": "Followers of user ID",
+      "url": "https://api.twitter.com/2/users/:id/followers",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Users a user ID is following\nMethod: GET\nPath: /2/users/:id/following\n\nReturns a list of users the specified user ID is following.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/users/follows/api-reference/get-users-id-following) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/following",
+    "method": "GET",
+    "category": "Follows",
+    "metadata": {
+      "name": "Users a user ID is following",
+      "url": "https://api.twitter.com/2/users/:id/following",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Users a user ID is following\nQuery Parameters:\n- user.fields: Comma-separated fields for the user object.\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,witheld\nDefault values:\nid,name,username\n- expansions: Expansions enable requests to expand an ID into a full object in the includes response object.\nAllowed value:\npinned_tweet_id\nDefault value: none\n- tweet.fields: Comma-separated list of fields for the Tweet object. Expansion required.\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,source,text,withheld\nDefault values:\nid,text\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n- max_results: The maximum number of search results to be returned by a request.\nAllowed values: 10 through 5000.\nDefault value: 100\n- pagination_token: This parameter is used to get the next 'page' of results. The value used with the parameter is pulled directly from the response provided by the API, and should not be modified.\n",
+    "source": "query_parameters",
+    "endpoint": "/2/users/:id/following",
+    "method": "GET",
+    "category": "Follows",
+    "metadata": {
+      "name": "Users a user ID is following",
+      "url": "https://api.twitter.com/2/users/:id/following",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Follow a user ID\nMethod: POST\nPath: /2/users/:id/following\n\nAllows a user ID to follow another user.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/users/follows/api-reference/post-users-source_user_id-following) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/following",
+    "method": "POST",
+    "category": "Follows",
+    "metadata": {
+      "name": "Follow a user ID",
+      "url": "https://api.twitter.com/2/users/:id/following",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Follow a user ID\nRequest Body Example:\n{\n    \"target_user_id\": \"2244994945\"\n}",
+    "source": "request_body",
+    "endpoint": "/2/users/:id/following",
+    "method": "POST",
+    "category": "Follows",
+    "metadata": {
+      "name": "Follow a user ID",
+      "url": "https://api.twitter.com/2/users/:id/following",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Unfollow a user ID\nMethod: DELETE\nPath: /2/users/:source_user_id/following/:target_user_id\n\nAllows a user ID to unfollow another user.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/users/follows/api-reference/delete-users-source_user_id-following) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:source_user_id/following/:target_user_id",
+    "method": "DELETE",
+    "category": "Follows",
+    "metadata": {
+      "name": "Unfollow a user ID",
+      "url": "https://api.twitter.com/2/users/:source_user_id/following/:target_user_id",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Block a user ID\nMethod: POST\nPath: /2/users/:id/blocking\n\nAllows a user ID to block another user.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/users/blocks/api-reference/post-users-user_id-blocking) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/blocking",
+    "method": "POST",
+    "category": "Blocks",
+    "metadata": {
+      "name": "Block a user ID",
+      "url": "https://api.twitter.com/2/users/:id/blocking",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Block a user ID\nRequest Body Example:\n// Replace id-you-want-to-block with the ID you wish to block\n{\n    \"target_user_id\": \"id-you-want-to-block\"\n}",
+    "source": "request_body",
+    "endpoint": "/2/users/:id/blocking",
+    "method": "POST",
+    "category": "Blocks",
+    "metadata": {
+      "name": "Block a user ID",
+      "url": "https://api.twitter.com/2/users/:id/blocking",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Blocks lookup\nMethod: GET\nPath: /2/users/:id/blocking\n\nReturns a list of users who are blocked by the specified user ID.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/users/blocks/api-reference/get-users-blocking) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/blocking",
+    "method": "GET",
+    "category": "Blocks",
+    "metadata": {
+      "name": "Blocks lookup",
+      "url": "https://api.twitter.com/2/users/:id/blocking",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Blocks lookup\nQuery Parameters:\n- user.fields: Comma-separated fields for the user object.\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\nDefault values:\nid,name,username\n- expansions: Expansions enable requests to expand an ID into a full object in the includes response object.\nAllowed value:\npinned_tweet_id\nDefault value: none\n- tweet.fields: Comma-separated list of fields for the Tweet object. Expansion required.\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,source,text,withheld\nDefault values:\nid,text\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n- max_results: The maximum number of results to be returned by a request.\nAllowed values: 1 through 1000.\nDefault value: 100\n- pagination_token: This parameter is used to get the next 'page' of results. The value used with the parameter is pulled directly from the response provided by the API, and should not be modified.\n",
+    "source": "query_parameters",
+    "endpoint": "/2/users/:id/blocking",
+    "method": "GET",
+    "category": "Blocks",
+    "metadata": {
+      "name": "Blocks lookup",
+      "url": "https://api.twitter.com/2/users/:id/blocking",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Unblock a user ID\nMethod: DELETE\nPath: /2/users/:source_user_id/blocking/:target_user_id\n\nAllows a user ID to unblock another user.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/users/blocks/api-reference/delete-users-user_id-blocking) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:source_user_id/blocking/:target_user_id",
+    "method": "DELETE",
+    "category": "Blocks",
+    "metadata": {
+      "name": "Unblock a user ID",
+      "url": "https://api.twitter.com/2/users/:source_user_id/blocking/:target_user_id",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Like a Tweet\nMethod: POST\nPath: /2/users/:id/likes\n\nAllows an authenticated user to like a Tweet.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/likes/api-reference/post-users-user_id-likes) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/likes",
+    "method": "POST",
+    "category": "Likes",
+    "metadata": {
+      "name": "Like a Tweet",
+      "url": "https://api.twitter.com/2/users/:id/likes",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Like a Tweet\nRequest Body Example:\n// Replace tweet-id-you-want-to-like with the ID you wish to like\n{\n    \"tweet_id\": \"tweet-id-you-want-to-like\"\n}",
+    "source": "request_body",
+    "endpoint": "/2/users/:id/likes",
+    "method": "POST",
+    "category": "Likes",
+    "metadata": {
+      "name": "Like a Tweet",
+      "url": "https://api.twitter.com/2/users/:id/likes",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Liked Tweets\nMethod: GET\nPath: /2/users/:id/liked_tweets\n\nReturns a list of Tweets that have been liked by a specified user ID.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/likes/api-reference/get-users-id-liked_tweets) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/liked_tweets",
+    "method": "GET",
+    "category": "Likes",
+    "metadata": {
+      "name": "Liked Tweets",
+      "url": "https://api.twitter.com/2/users/:id/liked_tweets",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Liked Tweets\nQuery Parameters:\n- user.fields: Comma-separated fields for the user object.\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\nDefault values:\nid,name,username\n- expansions: Expansions enable requests to expand an ID into a full object in the includes response object.\nAllowed value:\npinned_tweet_id\nDefault value: none\n- tweet.fields: Comma-separated list of fields for the Tweet object. Expansion required.\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,source,text,withheld\nDefault values:\nid,text\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n- max_results: The maximum number of results to be returned by a request.\nAllowed values: 5 through 100.\nDefault value: 100\n- pagination_token: This parameter is used to get the next 'page' of results. The value used with the parameter is pulled directly from the response provided by the API, and should not be modified.\n",
+    "source": "query_parameters",
+    "endpoint": "/2/users/:id/liked_tweets",
+    "method": "GET",
+    "category": "Likes",
+    "metadata": {
+      "name": "Liked Tweets",
+      "url": "https://api.twitter.com/2/users/:id/liked_tweets",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Liking users\nMethod: GET\nPath: /2/tweets/:id/liking_users\n\nReturns a list of users who have liked a specified Tweet ID.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/likes/api-reference/get-tweets-id-liking_users) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/tweets/:id/liking_users",
+    "method": "GET",
+    "category": "Likes",
+    "metadata": {
+      "name": "Liking users",
+      "url": "https://api.twitter.com/2/tweets/:id/liking_users",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Liking users\nQuery Parameters:\n- user.fields: Comma-separated fields for the user object.\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\nDefault values:\nid,name,username\n- expansions: Expansions enable requests to expand an ID into a full object in the includes response object.\nAllowed value:\npinned_tweet_id\nDefault value: none\n- tweet.fields: Comma-separated list of fields for the Tweet object. Expansion required.\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,source,text,withheld\nDefault values:\nid,text\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n",
+    "source": "query_parameters",
+    "endpoint": "/2/tweets/:id/liking_users",
+    "method": "GET",
+    "category": "Likes",
+    "metadata": {
+      "name": "Liking users",
+      "url": "https://api.twitter.com/2/tweets/:id/liking_users",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Unlike a Tweet\nMethod: DELETE\nPath: /2/users/:id/likes/:tweet_id\n\nAllows an authenticated user to unlike a Tweet.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/likes/api-reference/delete-users-user_id-likes) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/likes/:tweet_id",
+    "method": "DELETE",
+    "category": "Likes",
+    "metadata": {
+      "name": "Unlike a Tweet",
+      "url": "https://api.twitter.com/2/users/:id/likes/:tweet_id",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Retweet a Tweet\nMethod: POST\nPath: /2/users/:id/retweets\n\nAllows an authenticated user to Retweet a Tweet.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/post-users-id-retweets) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/retweets",
+    "method": "POST",
+    "category": "Retweets",
+    "metadata": {
+      "name": "Retweet a Tweet",
+      "url": "https://api.twitter.com/2/users/:id/retweets",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Retweet a Tweet\nRequest Body Example:\n{\n    \"tweet_id\": \"1415348607813832708\"\n}",
+    "source": "request_body",
+    "endpoint": "/2/users/:id/retweets",
+    "method": "POST",
+    "category": "Retweets",
+    "metadata": {
+      "name": "Retweet a Tweet",
+      "url": "https://api.twitter.com/2/users/:id/retweets",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Retweeted by\nMethod: GET\nPath: /2/tweets/:id/retweeted_by\n\nReturns a list of users who have liked a specified Tweet ID.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/reweets/api-reference/get-tweets-id-retweeted_by) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/tweets/:id/retweeted_by",
+    "method": "GET",
+    "category": "Retweets",
+    "metadata": {
+      "name": "Retweeted by",
+      "url": "https://api.twitter.com/2/tweets/:id/retweeted_by",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Retweeted by\nQuery Parameters:\n- user.fields: Comma-separated fields for the user object.\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\nDefault values:\nid,name,username\n- expansions: Expansions enable requests to expand an ID into a full object in the includes response object.\nAllowed value:\npinned_tweet_id\nDefault value: none\n- tweet.fields: Comma-separated list of fields for the Tweet object. Expansion required.\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,source,text,withheld\nDefault values:\nid,text\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n",
+    "source": "query_parameters",
+    "endpoint": "/2/tweets/:id/retweeted_by",
+    "method": "GET",
+    "category": "Retweets",
+    "metadata": {
+      "name": "Retweeted by",
+      "url": "https://api.twitter.com/2/tweets/:id/retweeted_by",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Undo a Retweet\nMethod: DELETE\nPath: /2/users/:id/retweets/:source_tweet_id\n\nAllows an authenticated user to unlike a Tweet.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/reweets/api-reference/delete-users-id-retweets-tweet_id) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/retweets/:source_tweet_id",
+    "method": "DELETE",
+    "category": "Retweets",
+    "metadata": {
+      "name": "Undo a Retweet",
+      "url": "https://api.twitter.com/2/users/:id/retweets/:source_tweet_id",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Create a Tweet\nMethod: POST\nPath: /2/tweets\n\nAllows an authenticated user to create a Tweet. \n\nYou can add parameters to post polls, quote Tweets, Tweet with reply settings, and Tweet to Super Followers in addition to other features.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/manage-tweets/api-reference/post-tweet) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/tweets",
+    "method": "POST",
+    "category": "Manage Tweets",
+    "metadata": {
+      "name": "Create a Tweet",
+      "url": "https://api.twitter.com/2/tweets",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Create a Tweet\nRequest Body Example:\n{\n    \"text\": \"Hello World!\"\n}",
+    "source": "request_body",
+    "endpoint": "/2/tweets",
+    "method": "POST",
+    "category": "Manage Tweets",
+    "metadata": {
+      "name": "Create a Tweet",
+      "url": "https://api.twitter.com/2/tweets",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Delete a Tweet\nMethod: DELETE\nPath: /2/tweets/:id\n\nAllows an authenticated user to delete a Tweet.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/manage-tweets/api-reference/delete-tweet) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/tweets/:id",
+    "method": "DELETE",
+    "category": "Manage Tweets",
+    "metadata": {
+      "name": "Delete a Tweet",
+      "url": "https://api.twitter.com/2/tweets/:id",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Mute a user ID\nMethod: POST\nPath: /2/users/:id/muting\n\nAllows a user ID to mute another user.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/users/mutes/api-reference/post-users-user_id-muting) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/muting",
+    "method": "POST",
+    "category": "Mutes",
+    "metadata": {
+      "name": "Mute a user ID",
+      "url": "https://api.twitter.com/2/users/:id/muting",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Mute a user ID\nRequest Body Example:\n// Replace id-you-want-to-mute with the ID you wish to mute\n{\n    \"target_user_id\": \"id-you-want-to-mute\"\n}",
+    "source": "request_body",
+    "endpoint": "/2/users/:id/muting",
+    "method": "POST",
+    "category": "Mutes",
+    "metadata": {
+      "name": "Mute a user ID",
+      "url": "https://api.twitter.com/2/users/:id/muting",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Unmute a user ID\nMethod: DELETE\nPath: /2/users/:source_user_id/muting/:target_user_id\n\nAllows a user ID to unmute another user.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/users/mutes/api-reference/delete-users-user_id-muting) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:source_user_id/muting/:target_user_id",
+    "method": "DELETE",
+    "category": "Mutes",
+    "metadata": {
+      "name": "Unmute a user ID",
+      "url": "https://api.twitter.com/2/users/:source_user_id/muting/:target_user_id",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Mutes lookup\nMethod: GET\nPath: /2/users/:id/muting\n\nReturns a list of users who are muted by the specified user ID.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/users/mutes/api-reference/get-users-muting) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/muting",
+    "method": "GET",
+    "category": "Mutes",
+    "metadata": {
+      "name": "Mutes lookup",
+      "url": "https://api.twitter.com/2/users/:id/muting",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Mutes lookup\nQuery Parameters:\n- user.fields: Comma-separated fields for the user object.\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\nDefault values:\nid,name,username\n- expansions: Expansions enable requests to expand an ID into a full object in the includes response object.\nAllowed value:\npinned_tweet_id\nDefault value: none\n- tweet.fields: Comma-separated list of fields for the Tweet object. Expansion required.\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,source,text,withheld\nDefault values:\nid,text\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n- max_results: The maximum number of results to be returned by a request.\nAllowed values: 1 through 1000.\nDefault value: 100\n- pagination_token: This parameter is used to get the next 'page' of results. The value used with the parameter is pulled directly from the response provided by the API, and should not be modified.\n",
+    "source": "query_parameters",
+    "endpoint": "/2/users/:id/muting",
+    "method": "GET",
+    "category": "Mutes",
+    "metadata": {
+      "name": "Mutes lookup",
+      "url": "https://api.twitter.com/2/users/:id/muting",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Create a list\nMethod: POST\nPath: /2/lists\n\nAllows the authenticated user to create a new List.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/lists/manage-lists/api-reference/post-lists) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/lists",
+    "method": "POST",
+    "category": "Lists",
+    "metadata": {
+      "name": "Create a list",
+      "url": "https://api.twitter.com/2/lists",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Create a list\nRequest Body Example:\n{\n    \"name\": \"name-for-new-list\",\n    \"description\": \"description-of-list\",\n    \"private\": false\n}",
+    "source": "request_body",
+    "endpoint": "/2/lists",
+    "method": "POST",
+    "category": "Lists",
+    "metadata": {
+      "name": "Create a list",
+      "url": "https://api.twitter.com/2/lists",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Add a member\nMethod: POST\nPath: /2/lists/:id/members\n\nAllows the authenticated user to add a member to a List they own.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/lists/manage-lists/api-reference/post-lists-id-members) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/lists/:id/members",
+    "method": "POST",
+    "category": "Lists",
+    "metadata": {
+      "name": "Add a member",
+      "url": "https://api.twitter.com/2/lists/:id/members",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Add a member\nRequest Body Example:\n{\n    \"user_id\": \"user-id-to-add\"\n}",
+    "source": "request_body",
+    "endpoint": "/2/lists/:id/members",
+    "method": "POST",
+    "category": "Lists",
+    "metadata": {
+      "name": "Add a member",
+      "url": "https://api.twitter.com/2/lists/:id/members",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Follow a list\nMethod: POST\nPath: /2/users/:id/followed_lists\n\nAllows the authenticated user to follow a specified List.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/lists/manage-lists/api-reference/post-users-id-followed-lists) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/followed_lists",
+    "method": "POST",
+    "category": "Lists",
+    "metadata": {
+      "name": "Follow a list",
+      "url": "https://api.twitter.com/2/users/:id/followed_lists",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Follow a list\nRequest Body Example:\n{\n    \"list_id\": \"list-id-to-follow\"\n}",
+    "source": "request_body",
+    "endpoint": "/2/users/:id/followed_lists",
+    "method": "POST",
+    "category": "Lists",
+    "metadata": {
+      "name": "Follow a list",
+      "url": "https://api.twitter.com/2/users/:id/followed_lists",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Pin a list\nMethod: POST\nPath: /2/users/:id/pinned_lists\n\nAllows the authenticated user to pin a specified List.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/lists/manage-lists/api-reference/post-users-id-pinned-lists) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/pinned_lists",
+    "method": "POST",
+    "category": "Lists",
+    "metadata": {
+      "name": "Pin a list",
+      "url": "https://api.twitter.com/2/users/:id/pinned_lists",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Pin a list\nRequest Body Example:\n{\n    \"list_id\": \"list-id-to-pin\"\n}",
+    "source": "request_body",
+    "endpoint": "/2/users/:id/pinned_lists",
+    "method": "POST",
+    "category": "Lists",
+    "metadata": {
+      "name": "Pin a list",
+      "url": "https://api.twitter.com/2/users/:id/pinned_lists",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Delete a list\nMethod: DELETE\nPath: /2/lists/:id\n\nAllows the authenticated user to delete a list they own.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/lists/manage-lists/api-reference/delete-lists-id) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/lists/:id",
+    "method": "DELETE",
+    "category": "Lists",
+    "metadata": {
+      "name": "Delete a list",
+      "url": "https://api.twitter.com/2/lists/:id",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Remove a member\nMethod: DELETE\nPath: /2/lists/:id/members/:user_id\n\nAllows the authenticated user to remove a member from a List they own.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/lists/manage-lists/api-reference/delete-lists-id-members-user_id) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/lists/:id/members/:user_id",
+    "method": "DELETE",
+    "category": "Lists",
+    "metadata": {
+      "name": "Remove a member",
+      "url": "https://api.twitter.com/2/lists/:id/members/:user_id",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Unfollow a list\nMethod: DELETE\nPath: /2/users/:id/followed_lists/:list_id\n\nAllows the authenticated user to unfollow a specified List.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/lists/manage-lists/api-reference/delete-users-id-followed-lists-list_id) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/followed_lists/:list_id",
+    "method": "DELETE",
+    "category": "Lists",
+    "metadata": {
+      "name": "Unfollow a list",
+      "url": "https://api.twitter.com/2/users/:id/followed_lists/:list_id",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Unpin a list\nMethod: DELETE\nPath: /2/lists/:id/pinned_lists/:list_id\n\nAllows the authenticated user to unpin a specified List.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/lists/manage-lists/api-reference/delete-users-id-pinned-lists-list_id) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/lists/:id/pinned_lists/:list_id",
+    "method": "DELETE",
+    "category": "Lists",
+    "metadata": {
+      "name": "Unpin a list",
+      "url": "https://api.twitter.com/2/lists/:id/pinned_lists/:list_id",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Update a list\nMethod: PUT\nPath: /2/lists/:id\n\nAllows the authenticated user to update a List they own.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/lists/manage-lists/api-reference/put-lists-id) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/lists/:id",
+    "method": "PUT",
+    "category": "Lists",
+    "metadata": {
+      "name": "Update a list",
+      "url": "https://api.twitter.com/2/lists/:id",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Update a list\nRequest Body Example:\n{\n    \"name\": \"update-name\",\n    \"description\": \"update-description\",\n    \"private\": false\n}",
+    "source": "request_body",
+    "endpoint": "/2/lists/:id",
+    "method": "PUT",
+    "category": "Lists",
+    "metadata": {
+      "name": "Update a list",
+      "url": "https://api.twitter.com/2/lists/:id",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: User Tweet timeline by ID\nMethod: GET\nPath: /2/users/:id/tweets\n\nReturns the most recent Tweets composed by a single user specified by the requested user ID.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/timelines/api-reference/get-users-id-tweets) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/tweets",
+    "method": "GET",
+    "category": "Timelines",
+    "metadata": {
+      "name": "User Tweet timeline by ID",
+      "url": "https://api.twitter.com/2/users/:id/tweets",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: User Tweet timeline by ID\nQuery Parameters:\n- max_results: Specifies the number of Tweets to try and retrieve, up to a maximum of 100 per distinct request. \n\nRetweets and replies are included in the count, even if `exclude=retweets,replies` are supplied. \n\nBy default, 10 results are returned if this parameter is not supplied. The minimum permitted value is 5.\n\n- start_time: YYYY-MM-DDTHH:mm:ssZ (ISO 8601/RFC 3339). The oldest or earliest UTC timestamp from which the Tweets will be provided. Only the 3200 most recent Tweets are available. Timestamp is in second granularity and is inclusive (i.e. 12:00:01 includes the first second of the minute). Minimum allowable time is 2010-11-06T00:00:00Z\n- end_time: YYYY-MM-DDTHH:mm:ssZ (ISO 8601/RFC 3339). The oldest or earliest UTC timestamp from which the Tweets will be provided. Only the 3200 most recent Tweets are available. Timestamp is in second granularity and is inclusive (i.e. 12:00:01 includes the first second of the minute). Minimum allowable time is 2010-11-06T00:00:00Z\n- since_id: Returns results with an ID greater than (that is, more recent than) the specified ID. Only the 3200 most recent Tweets are available. The result will exclude the `since_id`. If the limit of Tweets has occurred since the `since_id`, the `since_id` will be forced to the oldest ID available.\n- until_id: Returns results with an ID less less than (that is, older than) the specified ID. Only the 3200 most recent Tweets are available. The result will exclude the `until_id`. If the limit of Tweets has occurred since the `until_id`, the `until_id` will be forced to the most recent ID available.\n- pagination_token: This parameter is used to move forwards or backwards through pages of results, based on the value of the `next_token` or `previous_token` in the response. The value used with the parameter is pulled directly from the response provided by the API, and should not be modified.\n- expansions: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAllowed values: attachments.poll_ids,attachments.media_keys,author_id,geo.place_id,in_reply_to_user_id,referenced_tweets.id,entities.mentions.username,referenced_tweets.id.author_id\n\nDefault values: none\n- tweet.fields: Comma-separated list of fields for the Tweet object.\n\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,reply_settings,source,text,withheld\n\nDefault values:\nid,text\n- user.fields: Comma-separated list of fields for the user object. Expansion required.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n- media.fields: Comma-separated list of fields for the media object. Expansion required.\n\nAllowed values:\nduration_ms,height,media_key,non_public_metrics,organic_metrics,preview_image_url,promoted_metrics,public_metrics,type,url,width\n\nDefault values:\nmedia_key,type\n- place.fields: Comma-separated list of fields for the place object. Expansion required.\n\nAllowed values:\ncontained_within,country,country_code,full_name,geo,id,name,place_type\n\nDefault values:\nid,full_name\n- poll.fields: Comma-separated list of fields for the poll object. Expansion required.\n\nAllowed values:\nduration_minutes,end_datetime,id,options,voting_status\n\nDefault values:\nid, options\n",
+    "source": "query_parameters",
+    "endpoint": "/2/users/:id/tweets",
+    "method": "GET",
+    "category": "Timelines",
+    "metadata": {
+      "name": "User Tweet timeline by ID",
+      "url": "https://api.twitter.com/2/users/:id/tweets",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: User mention timeline by ID\nMethod: GET\nPath: /2/users/:id/mentions\n\nReturns the most recent Tweets mentioning a single user specified by the requested user ID.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/timelines/api-reference/get-users-id-mentions) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/users/:id/mentions",
+    "method": "GET",
+    "category": "Timelines",
+    "metadata": {
+      "name": "User mention timeline by ID",
+      "url": "https://api.twitter.com/2/users/:id/mentions",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: User mention timeline by ID\nQuery Parameters:\n- max_results: Specifies the number of Tweets to try and retrieve, up to a maximum of 100 per distinct request. \n\nRetweets and replies are included in the count, even if `exclude=retweets,replies` are supplied. \n\nBy default, 10 results are returned if this parameter is not supplied. The minimum permitted value is 5.\n\n- start_time: YYYY-MM-DDTHH:mm:ssZ (ISO 8601/RFC 3339). The oldest or earliest UTC timestamp from which the Tweets will be provided. Only the 3200 most recent Tweets are available. Timestamp is in second granularity and is inclusive (i.e. 12:00:01 includes the first second of the minute). Minimum allowable time is 2010-11-06T00:00:00Z\n- end_time: YYYY-MM-DDTHH:mm:ssZ (ISO 8601/RFC 3339). The oldest or earliest UTC timestamp from which the Tweets will be provided. Only the 3200 most recent Tweets are available. Timestamp is in second granularity and is inclusive (i.e. 12:00:01 includes the first second of the minute). Minimum allowable time is 2010-11-06T00:00:00Z\n- since_id: Returns results with an ID greater than (that is, more recent than) the specified ID. Only the 3200 most recent Tweets are available. The result will exclude the `since_id`. If the limit of Tweets has occurred since the `since_id`, the `since_id` will be forced to the oldest ID available.\n- until_id: Returns results with an ID less less than (that is, older than) the specified ID. Only the 3200 most recent Tweets are available. The result will exclude the `until_id`. If the limit of Tweets has occurred since the `until_id`, the `until_id` will be forced to the most recent ID available.\n- pagination_token: This parameter is used to move forwards or backwards through pages of results, based on the value of the `next_token` or `previous_token` in the response. The value used with the parameter is pulled directly from the response provided by the API, and should not be modified.\n- expansions: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAllowed values: attachments.poll_ids,attachments.media_keys,author_id,geo.place_id,in_reply_to_user_id,referenced_tweets.id,entities.mentions.username,referenced_tweets.id.author_id\n\nDefault values: none\n- tweet.fields: Comma-separated list of fields for the Tweet object.\n\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,reply_settings,source,text,withheld\n\nDefault values:\nid,text\n- user.fields: Comma-separated list of fields for the user object. Expansion required.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n- media.fields: Comma-separated list of fields for the media object. Expansion required.\n\nAllowed values:\nduration_ms,height,media_key,non_public_metrics,organic_metrics,preview_image_url,promoted_metrics,public_metrics,type,url,width\n\nDefault values:\nmedia_key,type\n- place.fields: Comma-separated list of fields for the place object. Expansion required.\n\nAllowed values:\ncontained_within,country,country_code,full_name,geo,id,name,place_type\n\nDefault values:\nid,full_name\n- poll.fields: Comma-separated list of fields for the poll object. Expansion required.\n\nAllowed values:\nduration_minutes,end_datetime,id,options,voting_status\n\nDefault values:\nid, options\n",
+    "source": "query_parameters",
+    "endpoint": "/2/users/:id/mentions",
+    "method": "GET",
+    "category": "Timelines",
+    "metadata": {
+      "name": "User mention timeline by ID",
+      "url": "https://api.twitter.com/2/users/:id/mentions",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Hide a reply\nMethod: PUT\nPath: /2/tweets/:id/hidden\n\nProvides the ability to hide a reply to a Tweet.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/hide-replies/api-reference/put-tweets-id-hidden) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/tweets/:id/hidden",
+    "method": "PUT",
+    "category": "Hide Replies",
+    "metadata": {
+      "name": "Hide a reply",
+      "url": "https://api.twitter.com/2/tweets/:id/hidden",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Hide a reply\nRequest Body Example:\n{\n    \"hidden\": true\n}",
+    "source": "request_body",
+    "endpoint": "/2/tweets/:id/hidden",
+    "method": "PUT",
+    "category": "Hide Replies",
+    "metadata": {
+      "name": "Hide a reply",
+      "url": "https://api.twitter.com/2/tweets/:id/hidden",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Unhide a reply\nMethod: PUT\nPath: /2/tweets/:id/hidden\n\nProvides the ability to unhide a reply to a Tweet.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/hide-replies/api-reference/put-tweets-id-hidden) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/tweets/:id/hidden",
+    "method": "PUT",
+    "category": "Hide Replies",
+    "metadata": {
+      "name": "Unhide a reply",
+      "url": "https://api.twitter.com/2/tweets/:id/hidden",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Unhide a reply\nRequest Body Example:\n{\n    \"hidden\": false\n}",
+    "source": "request_body",
+    "endpoint": "/2/tweets/:id/hidden",
+    "method": "PUT",
+    "category": "Hide Replies",
+    "metadata": {
+      "name": "Unhide a reply",
+      "url": "https://api.twitter.com/2/tweets/:id/hidden",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Recent search\nMethod: GET\nPath: /2/tweets/search/recent?query=\n\nSearch for public Tweets created in the last 7 days.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/search/api-reference/get-tweets-search-recent) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/tweets/search/recent?query=",
+    "method": "GET",
+    "category": "Search Tweets",
+    "metadata": {
+      "name": "Recent search",
+      "url": "https://api.twitter.com/2/tweets/search/recent?query=",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Recent search\nQuery Parameters:\n- query: Required. Query for matching Tweets. Up to 512 characters.\n- start_time: The oldest UTC timestamp (from most recent 7 days) from which the Tweets will be provided. YYYY-MM-DDTHH:mm:ssZ (ISO 8601/RFC 3339).\n- end_time: The newest, most recent UTC timestamp to which the Tweets will be provided. YYYY-MM-DDTHH:mm:ssZ (ISO 8601/RFC 3339).\n- since_id: Returns results with a Tweet ID greater than (that is, more recent than) the specified ID. The ID specified is exclusive and responses will not include it.\n- until_id: Returns results with a Tweet ID less than (that is, older than) the specified ID. The ID specified is exclusive and responses will not include it.\n- max_results: The maximum number of search results to be returned by a request. A number between 10 and the system limit (currently 100). By default, a request response will return 10 results.\n- next_token: This parameter is used to get the next 'page' of results. The value used with the parameter is pulled directly from the response provided by the API, and should not be modified.\n- tweet.fields: Comma-separated list of fields for the Tweet object.\n\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,non_public_metrics,organic_metrics,possibly_sensitive,promoted_metrics,public_metrics,referenced_tweets,reply_settings,source,text,withheld\n\nDefault values:\nid,text\n\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n- expansions: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAllowed values: attachments.poll_ids,attachments.media_keys,author_id,geo.place_id,in_reply_to_user_id,referenced_tweets.id,entities.mentions.username,referenced_tweets.id.author_id\n\nDefault values: none\n- media.fields: Comma-separated list of fields for the media object. Expansion required.\n\nAllowed values:\nduration_ms,height,media_key,non_public_metrics,organic_metrics,preview_image_url,promoted_metrics,public_metrics,type,url,width\n\nDefault values:\nmedia_key,type\n\nOAuth1.0a User Context authorization required if any of the following fields are included in the request:\nnon_public_metrics,organic_metrics,promoted_metrics\n- place.fields: Comma-separated list of fields for the place object. Expansion required.\n\nAllowed values:\ncontained_within,country,country_code,full_name,geo,id,name,place_type\n\nDefault values:\nid,full_name\n- poll.fields: Comma-separated list of fields for the poll object. Expansion required.\n\nAllowed values:\nduration_minutes,end_datetime,id,options,voting_status\n\nDefault values:\nid, options\n- user.fields: Comma-separated list of fields for the user object. Expansion required.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n",
+    "source": "query_parameters",
+    "endpoint": "/2/tweets/search/recent?query=",
+    "method": "GET",
+    "category": "Search Tweets",
+    "metadata": {
+      "name": "Recent search",
+      "url": "https://api.twitter.com/2/tweets/search/recent?query=",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Recent search\nResponse Example (200 Success - Request Expanded Media Fields):\n{\n    \"data\": [\n        {\n            \"attachments\": {\n                \"media_keys\": [\n                    \"3_1277604962361462785\"\n                ]\n            },\n            \"created_at\": \"2020-06-30T17:39:06.000Z\",\n            \"entities\": {\n                \"hashtags\": [\n                    {\n                        \"start\": 55,\n                        \"end\": 61,\n                        \"tag\": \"TLOU2\"\n                    },\n                    {\n                        \"start\": 62,\n                        \"end\": 79,\n                        \"tag\": \"TheLastofUsPart2\"\n                    }\n                ],\n                \"mentions\": [\n                    {\n                        \"start\": 3,\n                        \"end\": 18,\n                        \"username\": \"CritterOfHabit\"\n                    }\n                ],\n                \"urls\": [\n                    {\n                        \"start\": 80,\n                        \"end\": 103,\n                        \"url\": \"https://t.co/IZ",
+    "source": "response",
+    "endpoint": "/2/tweets/search/recent?query=",
+    "method": "GET",
+    "category": "Search Tweets",
+    "metadata": {
+      "name": "Recent search",
+      "url": "https://api.twitter.com/2/tweets/search/recent?query=",
+      "type": "response_example",
+      "response_name": "200 Success - Request Expanded Media Fields"
+    }
+  },
+  {
+    "content": "Endpoint: Recent search\nResponse Example (200 Success - Request Tweet Fields with Expanded User Fields):\n{\n    \"data\": [\n        {\n            \"attachments\": {\n                \"media_keys\": [\n                    \"16_1276035971193044992\"\n                ]\n            },\n            \"author_id\": \"63046977\",\n            \"created_at\": \"2020-06-25T06:14:19.000Z\",\n            \"entities\": {\n                \"mentions\": [\n                    {\n                        \"start\": 0,\n                        \"end\": 8,\n                        \"username\": \"snowman\"\n                    }\n                ],\n                \"urls\": [\n                    {\n                        \"start\": 90,\n                        \"end\": 113,\n                        \"url\": \"https://t.co/14TzLYBBXi\",\n                        \"expanded_url\": \"https://twitter.com/happycamper/status/1276035977375477760/photo/1\",\n                        \"display_url\": \"pic.twitter.com/14TzLYBBXi\"\n                    }\n                ]\n            },\n            \"geo\": {\n                \"place_id\": \"f7eb2fa2fea288b1\"\n            },\n            \"i",
+    "source": "response",
+    "endpoint": "/2/tweets/search/recent?query=",
+    "method": "GET",
+    "category": "Search Tweets",
+    "metadata": {
+      "name": "Recent search",
+      "url": "https://api.twitter.com/2/tweets/search/recent?query=",
+      "type": "response_example",
+      "response_name": "200 Success - Request Tweet Fields with Expanded User Fields"
+    }
+  },
+  {
+    "content": "Endpoint: Recent search\nResponse Example (200 Success - Request Tweet Fields):\n{\n    \"data\": [\n        {\n            \"author_id\": \"1176828691365736451\",\n            \"created_at\": \"2020-06-24T17:19:07.000Z\",\n            \"entities\": {\n                \"mentions\": [\n                    {\n                        \"start\": 3,\n                        \"end\": 14,\n                        \"username\": \"skipbolden\"\n                    }\n                ]\n            },\n            \"id\": \"1275840892285399041\",\n            \"lang\": \"en\",\n            \"possibly_sensitive\": false,\n            \"referenced_tweets\": [\n                {\n                    \"type\": \"retweeted\",\n                    \"id\": \"1275809336988557314\"\n                }\n            ],\n            \"source\": \"Twitter Web App\",\n            \"text\": \"RT @skipbolden: It's 1963 in The Bronx, NYC. The magic, the music, the mystery of growing up.\\nKen Wahl, Karen Allen and John Friedrich in,\u2026\"\n        },\n        {\n            \"author_id\": \"13524182\",\n            \"created_at\": \"2020-06-24T17:19:07.000Z\",\n            \"entitie",
+    "source": "response",
+    "endpoint": "/2/tweets/search/recent?query=",
+    "method": "GET",
+    "category": "Search Tweets",
+    "metadata": {
+      "name": "Recent search",
+      "url": "https://api.twitter.com/2/tweets/search/recent?query=",
+      "type": "response_example",
+      "response_name": "200 Success - Request Tweet Fields"
+    }
+  },
+  {
+    "content": "Endpoint: Recent search\nResponse Example (200 Success - Recent Search (Default Payload)):\n{\n    \"data\": [\n        {\n            \"id\": \"1275840243636322304\",\n            \"text\": \"RT @polarbearrs: Hi  #VisibleWomen \u2728 I\u2019m Anna, I\u2019m a Black + Latina Caribbean illustrator based in NYC. I love making dreamy surrealist por\u2026\"\n        },\n        {\n            \"id\": \"1275840238498308097\",\n            \"text\": \"RT @DavidYankovich: A man who admitted his own guilt twice is getting freed from prison while black folks who jump a turnstile in NYC subwa\u2026\"\n        },\n        {\n            \"id\": \"1275840234521899008\",\n            \"text\": \"@freetesla11 @square1_NYC @FakeMikeMiseph @ajn465 @krystalball His evils have actually become bipartisan for the most part. Much like Reagan, in a sense.\\nTrump is disorganized and incompetent. He was handed an unprecedented level of power when he got inaugurated(both chambers, courts, governorships) and yet still accomplished very little.\"\n        },\n        {\n            \"id\": \"1275840231883898880\",\n            \"text\": \"RT @NotifyNYC: AMBER Alert: Ahsan Al",
+    "source": "response",
+    "endpoint": "/2/tweets/search/recent?query=",
+    "method": "GET",
+    "category": "Search Tweets",
+    "metadata": {
+      "name": "Recent search",
+      "url": "https://api.twitter.com/2/tweets/search/recent?query=",
+      "type": "response_example",
+      "response_name": "200 Success - Recent Search (Default Payload)"
+    }
+  },
+  {
+    "content": "Endpoint: Full-archive search\nMethod: GET\nPath: /2/tweets/search/all?query=\n\nSearch across the complete history of public Tweets matching a search query; since the first Tweet was created in March 2006.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/search/api-reference/get-tweets-search-all) for this endpoint.\n\n\n**NOTE** this endpoint requires access via the Academic Research product track",
+    "source": "description",
+    "endpoint": "/2/tweets/search/all?query=",
+    "method": "GET",
+    "category": "Search Tweets",
+    "metadata": {
+      "name": "Full-archive search",
+      "url": "https://api.twitter.com/2/tweets/search/all?query=",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Full-archive search\nQuery Parameters:\n- query: Required. Query for matching Tweets. Up to 1024 characters.\n- start_time: The oldest UTC timestamp from which the Tweets will be provided. YYYY-MM-DDTHH:mm:ssZ (ISO 8601/RFC 3339).\n- end_time: The newest, most recent UTC timestamp to which the Tweets will be provided. YYYY-MM-DDTHH:mm:ssZ (ISO 8601/RFC 3339).\n- since_id: Returns results with a Tweet ID greater than (that is, more recent than) the specified ID. The ID specified is exclusive and responses will not include it.\n- until_id: Returns results with a Tweet ID less than (that is, older than) the specified ID. The ID specified is exclusive and responses will not include it.\n- max_results: The maximum number of search results to be returned by a request. A number between 10 and the system limit (currently 100). By default, a request response will return 10 results.\n- next_token: This parameter is used to get the next 'page' of results. The value used with the parameter is pulled directly from the response provided by the API, and should not be modified.\n- tweet.fields: Comma-separated list of fields for the Tweet object.\n\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,possibly_sensitive,public_metrics,referenced_tweets,reply_settings,source,text,withheld\n\nDefault values:\nid,text\n\n- expansions: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAllowed values: attachments.poll_ids,attachments.media_keys,author_id,geo.place_id,in_reply_to_user_id,referenced_tweets.id,entities.mentions.username,referenced_tweets.id.author_id\n\nDefault values: none\n- media.fields: Comma-separated list of fields for the media object. Expansion required.\n\nAllowed values:\nduration_ms,height,media_key,preview_image_url,public_metrics,type,url,width\n\nDefault values:\nmedia_key,type\n\n- place.fields: Comma-separated list of fields for the place object. Expansion required.\n\nAllowed values:\ncontained_within,country,country_code,full_name,geo,id,name,place_type\n\nDefault values:\nid,full_name\n- poll.fields: Comma-separated list of fields for the poll object. Expansion required.\n\nAllowed values:\nduration_minutes,end_datetime,id,options,voting_status\n\nDefault values:\nid, options\n- user.fields: Comma-separated list of fields for the user object. Expansion required.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n",
+    "source": "query_parameters",
+    "endpoint": "/2/tweets/search/all?query=",
+    "method": "GET",
+    "category": "Search Tweets",
+    "metadata": {
+      "name": "Full-archive search",
+      "url": "https://api.twitter.com/2/tweets/search/all?query=",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Recent Tweet counts\nMethod: GET\nPath: /2/tweets/counts/recent?query=\n\nSearch for public Tweets created in the last 7 days.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/search/api-reference/get-tweets-search-recent) for this endpoint.",
+    "source": "description",
+    "endpoint": "/2/tweets/counts/recent?query=",
+    "method": "GET",
+    "category": "Tweet Counts",
+    "metadata": {
+      "name": "Recent Tweet counts",
+      "url": "https://api.twitter.com/2/tweets/counts/recent?query=",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Recent Tweet counts\nQuery Parameters:\n- query: Required. Query for matching Tweets. Up to 512 characters.\n- start_time: The oldest UTC timestamp (from most recent 7 days) from which the Tweets will be provided. YYYY-MM-DDTHH:mm:ssZ (ISO 8601/RFC 3339).\n- end_time: The newest, most recent UTC timestamp to which the Tweets will be provided. YYYY-MM-DDTHH:mm:ssZ (ISO 8601/RFC 3339).\n- since_id: Returns results with a Tweet ID greater than (that is, more recent than) the specified ID. The ID specified is exclusive and responses will not include it.\n- until_id: Returns results with a Tweet ID less than (that is, older than) the specified ID. The ID specified is exclusive and responses will not include it.\n- granularity: This is the granularity that you want the timeseries count data to be grouped by. Possible values are day, hour or minute. The default granularity, if not specified is hour.\n",
+    "source": "query_parameters",
+    "endpoint": "/2/tweets/counts/recent?query=",
+    "method": "GET",
+    "category": "Tweet Counts",
+    "metadata": {
+      "name": "Recent Tweet counts",
+      "url": "https://api.twitter.com/2/tweets/counts/recent?query=",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Full-archive Tweet counts\nMethod: GET\nPath: /2/tweets/counts/all?query=\n\nSearch across the complete history of public Tweets matching a search query; since the first Tweet was created in March 2006.\n\nFor full details, see the [API reference](https://developer.twitter.com/en/docs/twitter-api/tweets/search/api-reference/get-tweets-search-all) for this endpoint.\n\n\n**NOTE** this endpoint requires access via the Academic Research product track",
+    "source": "description",
+    "endpoint": "/2/tweets/counts/all?query=",
+    "method": "GET",
+    "category": "Tweet Counts",
+    "metadata": {
+      "name": "Full-archive Tweet counts",
+      "url": "https://api.twitter.com/2/tweets/counts/all?query=",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Full-archive Tweet counts\nQuery Parameters:\n- query: Required. Query for matching Tweets. Up to 1024 characters.\n- start_time: The oldest UTC timestamp from which the Tweets will be provided. YYYY-MM-DDTHH:mm:ssZ (ISO 8601/RFC 3339).\n- end_time: The newest, most recent UTC timestamp to which the Tweets will be provided. YYYY-MM-DDTHH:mm:ssZ (ISO 8601/RFC 3339).\n- since_id: Returns results with a Tweet ID greater than (that is, more recent than) the specified ID. The ID specified is exclusive and responses will not include it.\n- until_id: Returns results with a Tweet ID less than (that is, older than) the specified ID. The ID specified is exclusive and responses will not include it.\n- next_token: This parameter is used to get the next 'page' of results. The value used with the parameter is pulled directly from the response provided by the API, and should not be modified.\n- granularity: This is the granularity that you want the timeseries count data to be grouped by. Possible values are day, hour or minute. The default granularity, if not specified is hour.\n",
+    "source": "query_parameters",
+    "endpoint": "/2/tweets/counts/all?query=",
+    "method": "GET",
+    "category": "Tweet Counts",
+    "metadata": {
+      "name": "Full-archive Tweet counts",
+      "url": "https://api.twitter.com/2/tweets/counts/all?query=",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Add Rules\nMethod: POST\nPath: /2/tweets/search/stream/rules\n\nCreate filter rules. To create one or more rules, submit an add payload as an array of rules and operators.",
+    "source": "description",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Add Rules",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Add Rules\nRequest Body Example:\n{\n    \"add\": [\n        {\n            \"value\": \"\",\n            \"tag\": \"\"\n        }\n    ]\n}",
+    "source": "request_body",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Add Rules",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Add Rules\nResponse Example (400 - Bad Request (Create)):\n{\n    \"errors\": [\n        {\n            \"parameters\": {\n                \"add.value\": []\n            },\n            \"message\": \"field is required\"\n        }\n    ],\n    \"title\": \"Invalid Request\",\n    \"detail\": \"One or more parameters to your request was invalid.\",\n    \"type\": \"https://api.twitter.com/2/problems/invalid-request\"\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Add Rules",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "400 - Bad Request (Create)"
+    }
+  },
+  {
+    "content": "Endpoint: Add Rules\nResponse Example (Success 201 - Create Rules with Dry Run):\n{\n    \"data\": [\n        {\n            \"value\": \"tostones recipe\",\n            \"id\": \"1273646795642421249\"\n        }\n    ],\n    \"meta\": {\n        \"sent\": \"2020-06-18T16:00:33.972Z\",\n        \"summary\": {\n            \"created\": 1,\n            \"not_created\": 0,\n            \"valid\": 1,\n            \"invalid\": 0\n        }\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Add Rules",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "Success 201 - Create Rules with Dry Run"
+    }
+  },
+  {
+    "content": "Endpoint: Add Rules\nResponse Example (Success 201 - Created List of Rules):\n{\n    \"data\": [\n        {\n            \"value\": \"meme has:images\",\n            \"id\": \"1273636687768285186\"\n        },\n        {\n            \"value\": \"puppy has:media\",\n            \"tag\": \"puppies with media\",\n            \"id\": \"1273636687768285187\"\n        }\n    ],\n    \"meta\": {\n        \"sent\": \"2020-06-18T15:20:24.063Z\",\n        \"summary\": {\n            \"created\": 2,\n            \"not_created\": 0,\n            \"valid\": 2,\n            \"invalid\": 0\n        }\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Add Rules",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "Success 201 - Created List of Rules"
+    }
+  },
+  {
+    "content": "Endpoint: Add Rules\nResponse Example (403 Forbidden - Client Not Enrolled):\n{\n    \"client_id\": \"16340226\",\n    \"required_enrollment\": \"Standard Basic\",\n    \"registration_url\": \"https://developer.twitter.com/en/account\",\n    \"title\": \"Client Forbidden\",\n    \"detail\": \"This request must be made using an approved developer account that is enrolled in the requested endpoint. Learn more by visiting our documentation.\",\n    \"reason\": \"client-not-enrolled\",\n    \"type\": \"https://api.twitter.com/2/problems/client-forbidden\"\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Add Rules",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "403 Forbidden - Client Not Enrolled"
+    }
+  },
+  {
+    "content": "Endpoint: Add Rules\nResponse Example (Success 200 - Errors for Invalid Rule):\n{\n    \"meta\": {\n        \"sent\": \"2020-06-18T15:56:35.056Z\",\n        \"summary\": {\n            \"created\": 0,\n            \"not_created\": 1,\n            \"valid\": 0,\n            \"invalid\": 1\n        }\n    },\n    \"errors\": [\n        {\n            \"value\": \"plantains or tostones or guacamole or arepas or tacos or mushrooms or porcini or hen of the woods or cremini or enoki or shiitake or carbonara or cacio e pepe or amatriciana or parmigiano reggiano or california burrito or chipotle or carne asada fries or laksa or hokkien mee or chili crab or nasi lemak or hainan chicken rice or kaya toast or bak kut teh or popiah or pisang goreng or curry puff or nasi uduk or martabak or fried chicken or bbq or kimchi or yukgaejang or galbitang or xiao long bao or pizza or ice cream sandwich\",\n            \"details\": [\n                \"Too many positive clauses in rule - 100.  The maximum allowed is 30 (at position 1)\",\n                \"Ambiguous use of or as a keyword. Use OR to logically join two clauses,",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Add Rules",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "Success 200 - Errors for Invalid Rule"
+    }
+  },
+  {
+    "content": "Endpoint: Add Rules\nResponse Example (400 - Bad Request (Delete)):\n{\n    \"errors\": [\n        {\n            \"parameters\": {\n                \"delete\": []\n            },\n            \"message\": \"JSON doesn't match expected schema\"\n        }\n    ],\n    \"title\": \"Invalid Request\",\n    \"detail\": \"One or more parameters to your request was invalid.\",\n    \"type\": \"https://api.twitter.com/2/problems/invalid-request\"\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Add Rules",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "400 - Bad Request (Delete)"
+    }
+  },
+  {
+    "content": "Endpoint: Add Rules\nResponse Example (Success 200 - Delete Rule):\n{\n    \"meta\": {\n        \"sent\": \"2020-07-09T21:13:18.284Z\",\n        \"summary\": {\n            \"deleted\": 1,\n            \"not_deleted\": 0\n        }\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Add Rules",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "Success 200 - Delete Rule"
+    }
+  },
+  {
+    "content": "Endpoint: Retrieve Rules\nMethod: GET\nPath: /2/tweets/search/stream/rules\n\nReturns a list of filter rules currently active on the streaming endpoint.",
+    "source": "description",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "GET",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Retrieve Rules",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Retrieve Rules\nResponse Example (Success 200 - Retrieve Rules):\n{\n    \"data\": [\n        {\n            \"id\": \"1273636687768285186\",\n            \"value\": \"meme has:images\"\n        },\n        {\n            \"id\": \"1273636687768285187\",\n            \"value\": \"puppy has:media\",\n            \"tag\": \"puppies with media\"\n        }\n    ],\n    \"meta\": {\n        \"sent\": \"2020-06-18T15:21:58.638Z\"\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "GET",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Retrieve Rules",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "Success 200 - Retrieve Rules"
+    }
+  },
+  {
+    "content": "Endpoint: Retrieve Rules\nResponse Example (403 Forbidden - Client Not Enrolled):\n{\n    \"client_id\": \"16340226\",\n    \"required_enrollment\": \"Standard Basic\",\n    \"registration_url\": \"https://developer.twitter.com/en/account\",\n    \"title\": \"Client Forbidden\",\n    \"detail\": \"This request must be made using an approved developer account that is enrolled in the requested endpoint. Learn more by visiting our documentation.\",\n    \"reason\": \"client-not-enrolled\",\n    \"type\": \"https://api.twitter.com/2/problems/client-forbidden\"\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "GET",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Retrieve Rules",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "403 Forbidden - Client Not Enrolled"
+    }
+  },
+  {
+    "content": "Endpoint: Retrieve Rules\nResponse Example (401 Unauthorized):\n{\n    \"title\": \"Unauthorized\",\n    \"type\": \"about:blank\",\n    \"status\": 401,\n    \"detail\": \"Unauthorized\"\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "GET",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Retrieve Rules",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "401 Unauthorized"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule ID)\nMethod: POST\nPath: /2/tweets/search/stream/rules\n\nDelete filter rules. To delete one or more rules, submit a delete object payload with an array of rule IDs to delete.",
+    "source": "description",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule ID)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule ID)\nRequest Body Example:\n{\n    \"delete\": {\n        \"ids\": [\n            \"\"\n        ]\n    }\n}",
+    "source": "request_body",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule ID)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule ID)\nResponse Example (400 - Bad Request (Create)):\n{\n    \"errors\": [\n        {\n            \"parameters\": {\n                \"add.value\": []\n            },\n            \"message\": \"field is required\"\n        }\n    ],\n    \"title\": \"Invalid Request\",\n    \"detail\": \"One or more parameters to your request was invalid.\",\n    \"type\": \"https://api.twitter.com/2/problems/invalid-request\"\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule ID)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "400 - Bad Request (Create)"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule ID)\nResponse Example (Success 201 - Create Rules with Dry Run):\n{\n    \"data\": [\n        {\n            \"value\": \"tostones recipe\",\n            \"id\": \"1273646795642421249\"\n        }\n    ],\n    \"meta\": {\n        \"sent\": \"2020-06-18T16:00:33.972Z\",\n        \"summary\": {\n            \"created\": 1,\n            \"not_created\": 0,\n            \"valid\": 1,\n            \"invalid\": 0\n        }\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule ID)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "Success 201 - Create Rules with Dry Run"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule ID)\nResponse Example (Success 200 - Delete Rule):\n{\n    \"meta\": {\n        \"sent\": \"2020-07-09T21:13:18.284Z\",\n        \"summary\": {\n            \"deleted\": 1,\n            \"not_deleted\": 0\n        }\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule ID)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "Success 200 - Delete Rule"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule ID)\nResponse Example (403 Forbidden - Client Not Enrolled):\n{\n    \"client_id\": \"16340226\",\n    \"required_enrollment\": \"Standard Basic\",\n    \"registration_url\": \"https://developer.twitter.com/en/account\",\n    \"title\": \"Client Forbidden\",\n    \"detail\": \"This request must be made using an approved developer account that is enrolled in the requested endpoint. Learn more by visiting our documentation.\",\n    \"reason\": \"client-not-enrolled\",\n    \"type\": \"https://api.twitter.com/2/problems/client-forbidden\"\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule ID)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "403 Forbidden - Client Not Enrolled"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule ID)\nResponse Example (Success 200 - Errors for Invalid Rule):\n{\n    \"meta\": {\n        \"sent\": \"2020-06-18T15:56:35.056Z\",\n        \"summary\": {\n            \"created\": 0,\n            \"not_created\": 1,\n            \"valid\": 0,\n            \"invalid\": 1\n        }\n    },\n    \"errors\": [\n        {\n            \"value\": \"plantains or tostones or guacamole or arepas or tacos or mushrooms or porcini or hen of the woods or cremini or enoki or shiitake or carbonara or cacio e pepe or amatriciana or parmigiano reggiano or california burrito or chipotle or carne asada fries or laksa or hokkien mee or chili crab or nasi lemak or hainan chicken rice or kaya toast or bak kut teh or popiah or pisang goreng or curry puff or nasi uduk or martabak or fried chicken or bbq or kimchi or yukgaejang or galbitang or xiao long bao or pizza or ice cream sandwich\",\n            \"details\": [\n                \"Too many positive clauses in rule - 100.  The maximum allowed is 30 (at position 1)\",\n                \"Ambiguous use of or as a keyword. Use OR to logically join two clauses,",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule ID)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "Success 200 - Errors for Invalid Rule"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule ID)\nResponse Example (400 - Bad Request (Delete)):\n{\n    \"errors\": [\n        {\n            \"parameters\": {\n                \"delete\": []\n            },\n            \"message\": \"JSON doesn't match expected schema\"\n        }\n    ],\n    \"title\": \"Invalid Request\",\n    \"detail\": \"One or more parameters to your request was invalid.\",\n    \"type\": \"https://api.twitter.com/2/problems/invalid-request\"\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule ID)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "400 - Bad Request (Delete)"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule ID)\nResponse Example (Success 201 - Created List of Rules):\n{\n    \"data\": [\n        {\n            \"value\": \"meme has:images\",\n            \"id\": \"1273636687768285186\"\n        },\n        {\n            \"value\": \"puppy has:media\",\n            \"tag\": \"puppies with media\",\n            \"id\": \"1273636687768285187\"\n        }\n    ],\n    \"meta\": {\n        \"sent\": \"2020-06-18T15:20:24.063Z\",\n        \"summary\": {\n            \"created\": 2,\n            \"not_created\": 0,\n            \"valid\": 2,\n            \"invalid\": 0\n        }\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule ID)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "Success 201 - Created List of Rules"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule value)\nMethod: POST\nPath: /2/tweets/search/stream/rules\n\nDelete filter rules. To delete one or more rules, submit a delete object payload with an array of rule values to delete.",
+    "source": "description",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule value)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule value)\nRequest Body Example:\n{\n\t\"delete\": {\n\t\t\"values\": [\n\t\t\t\"\"\n\t\t]\n\t}\n}",
+    "source": "request_body",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule value)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule value)\nResponse Example (Success 201 - Create Rules with Dry Run):\n{\n    \"data\": [\n        {\n            \"value\": \"tostones recipe\",\n            \"id\": \"1273646795642421249\"\n        }\n    ],\n    \"meta\": {\n        \"sent\": \"2020-06-18T16:00:33.972Z\",\n        \"summary\": {\n            \"created\": 1,\n            \"not_created\": 0,\n            \"valid\": 1,\n            \"invalid\": 0\n        }\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule value)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "Success 201 - Create Rules with Dry Run"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule value)\nResponse Example (Success 200 - Delete Rule):\n{\n    \"meta\": {\n        \"sent\": \"2020-07-09T21:13:18.284Z\",\n        \"summary\": {\n            \"deleted\": 1,\n            \"not_deleted\": 0\n        }\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule value)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "Success 200 - Delete Rule"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule value)\nResponse Example (403 Forbidden - Client Not Enrolled):\n{\n    \"client_id\": \"16340226\",\n    \"required_enrollment\": \"Standard Basic\",\n    \"registration_url\": \"https://developer.twitter.com/en/account\",\n    \"title\": \"Client Forbidden\",\n    \"detail\": \"This request must be made using an approved developer account that is enrolled in the requested endpoint. Learn more by visiting our documentation.\",\n    \"reason\": \"client-not-enrolled\",\n    \"type\": \"https://api.twitter.com/2/problems/client-forbidden\"\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule value)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "403 Forbidden - Client Not Enrolled"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule value)\nResponse Example (Success 200 - Errors for Invalid Rule):\n{\n    \"meta\": {\n        \"sent\": \"2020-06-18T15:56:35.056Z\",\n        \"summary\": {\n            \"created\": 0,\n            \"not_created\": 1,\n            \"valid\": 0,\n            \"invalid\": 1\n        }\n    },\n    \"errors\": [\n        {\n            \"value\": \"plantains or tostones or guacamole or arepas or tacos or mushrooms or porcini or hen of the woods or cremini or enoki or shiitake or carbonara or cacio e pepe or amatriciana or parmigiano reggiano or california burrito or chipotle or carne asada fries or laksa or hokkien mee or chili crab or nasi lemak or hainan chicken rice or kaya toast or bak kut teh or popiah or pisang goreng or curry puff or nasi uduk or martabak or fried chicken or bbq or kimchi or yukgaejang or galbitang or xiao long bao or pizza or ice cream sandwich\",\n            \"details\": [\n                \"Too many positive clauses in rule - 100.  The maximum allowed is 30 (at position 1)\",\n                \"Ambiguous use of or as a keyword. Use OR to logically join two clauses,",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule value)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "Success 200 - Errors for Invalid Rule"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule value)\nResponse Example (Success 201 - Created List of Rules):\n{\n    \"data\": [\n        {\n            \"value\": \"meme has:images\",\n            \"id\": \"1273636687768285186\"\n        },\n        {\n            \"value\": \"puppy has:media\",\n            \"tag\": \"puppies with media\",\n            \"id\": \"1273636687768285187\"\n        }\n    ],\n    \"meta\": {\n        \"sent\": \"2020-06-18T15:20:24.063Z\",\n        \"summary\": {\n            \"created\": 2,\n            \"not_created\": 0,\n            \"valid\": 2,\n            \"invalid\": 0\n        }\n    }\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule value)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "Success 201 - Created List of Rules"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule value)\nResponse Example (400 - Bad Request (Create)):\n{\n    \"errors\": [\n        {\n            \"parameters\": {\n                \"add.value\": []\n            },\n            \"message\": \"field is required\"\n        }\n    ],\n    \"title\": \"Invalid Request\",\n    \"detail\": \"One or more parameters to your request was invalid.\",\n    \"type\": \"https://api.twitter.com/2/problems/invalid-request\"\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule value)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "400 - Bad Request (Create)"
+    }
+  },
+  {
+    "content": "Endpoint: Delete Rules (by rule value)\nResponse Example (400 - Bad Request (Delete)):\n{\n    \"errors\": [\n        {\n            \"parameters\": {\n                \"delete\": []\n            },\n            \"message\": \"JSON doesn't match expected schema\"\n        }\n    ],\n    \"title\": \"Invalid Request\",\n    \"detail\": \"One or more parameters to your request was invalid.\",\n    \"type\": \"https://api.twitter.com/2/problems/invalid-request\"\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream/rules",
+    "method": "POST",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Delete Rules (by rule value)",
+      "url": "https://api.twitter.com/2/tweets/search/stream/rules",
+      "type": "response_example",
+      "response_name": "400 - Bad Request (Delete)"
+    }
+  },
+  {
+    "content": "Endpoint: Stream (see description)\nMethod: GET\nPath: /2/tweets/search/stream\n\nStreams Tweets in real-time based on a specific set of filter rules.\n\nPlease note streaming responses are currently [not supported](https://github.com/postmanlabs/postman-app-support/issues/5040) in Postman. Use this to help form your request, then click on Code > cURL. Copy the cURL command and paste in terminal to view the response.",
+    "source": "description",
+    "endpoint": "/2/tweets/search/stream",
+    "method": "GET",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Stream (see description)",
+      "url": "https://api.twitter.com/2/tweets/search/stream",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Stream (see description)\nQuery Parameters:\n- tweet.fields: Comma-separated list of fields for the Tweet object.\n\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,possibly_sensitive,public_metrics,referenced_tweets,reply_settings,source,text,withheld\n\nDefault values:\nid,text\n- expansions: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAllowed values: attachments.poll_ids,attachments.media_keys,author_id,geo.place_id,in_reply_to_user_id,referenced_tweets.id,entities.mentions.username,referenced_tweets.id.author_id\n\nDefault values: none\n- media.fields: Comma-separated list of fields for the media object. Expansion required.\n\nAllowed values:\nduration_ms,height,media_key,preview_image_url,public_metrics,type,url,width\n\nDefault values:\nmedia_key,type\n- poll.fields: Comma-separated list of fields for the poll object. Expansion required.\n\nAllowed values:\nduration_minutes,end_datetime,id,options,voting_status\n\nDefault values:\nid,options\n- place.fields: Comma-separated list of fields for the place object. Expansion required.\n\nAllowed values:\ncontained_within,country,country_code,full_name,geo,id,name,place_type\n\nDefault values:\nid,full_name\n- user.fields: Comma-separated list of fields for the user object. Expansion required.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n- backfill_minutes: Provide a whole number between 1 and 5. \n\nThis parameter enables the recovery of up to five minutes worth of data that may have been missed during a disconnection. \n\nThe backfilled Tweets will automatically flow through a reconnected stream, with older Tweets generally being delivered before any newly matching Tweets.\nThis feature will deliver all Tweets that matched your rules and were published during the timeframe selected, meaning that if you were disconnected for 90 seconds, and you requested two minutes of backfill, you will receive 30 seconds worth of duplicate Tweets. Due to this, you should make sure your system is tolerant of duplicate \ndata.\n\n*This feature is currently only available to the academic research product track*.\n",
+    "source": "query_parameters",
+    "endpoint": "/2/tweets/search/stream",
+    "method": "GET",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Stream (see description)",
+      "url": "https://api.twitter.com/2/tweets/search/stream",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Stream (see description)\nResponse Example (429 - Too Many Requests):\n{\n    \"title\": \"ConnectionException\",\n    \"detail\": \"This stream is currently at the maximum allowed connection limit.\",\n    \"connection_issue\": \"TooManyConnections\",\n    \"type\": \"https://api.twitter.com/2/problems/streaming-connection\"\n}",
+    "source": "response",
+    "endpoint": "/2/tweets/search/stream",
+    "method": "GET",
+    "category": "Filtered Stream",
+    "metadata": {
+      "name": "Stream (see description)",
+      "url": "https://api.twitter.com/2/tweets/search/stream",
+      "type": "response_example",
+      "response_name": "429 - Too Many Requests"
+    }
+  },
+  {
+    "content": "Endpoint: Stream (see description)\nMethod: GET\nPath: /2/tweets/sample/stream\n\nStream, in real-time, roughly a 1% sample of all public Tweets. \n\nPlease note streaming responses are currently [not supported](https://github.com/postmanlabs/postman-app-support/issues/5040) in Postman. Use this to help form your request, then click on Code > cURL. Copy the cURL command and paste in terminal to view the response.",
+    "source": "description",
+    "endpoint": "/2/tweets/sample/stream",
+    "method": "GET",
+    "category": "Sampled Stream",
+    "metadata": {
+      "name": "Stream (see description)",
+      "url": "https://api.twitter.com/2/tweets/sample/stream",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Stream (see description)\nQuery Parameters:\n- tweet.fields: Comma-separated list of fields for the Tweet object.\n\nAllowed values:\nattachments,author_id,context_annotations,conversation_id,created_at,entities,geo,id,in_reply_to_user_id,lang,possibly_sensitive,public_metrics,referenced_tweets,reply_settings,source,text,withheld\n\nDefault values:\nid,text\n- expansions: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAllowed values: attachments.poll_ids,attachments.media_keys,author_id,geo.place_id,in_reply_to_user_id,referenced_tweets.id,entities.mentions.username,referenced_tweets.id.author_id\n\nDefault values: none\n- media.fields: Comma-separated list of fields for the media object. Expansion required.\n\nAllowed values:\nduration_ms,height,media_key,preview_image_url,public_metrics,type,url,width\n\nDefault values:\nmedia_key,type\n- poll.fields: Comma-separated list of fields for the poll object. Expansion required.\n\nAllowed values:\nduration_minutes,end_datetime,id,options,voting_status\n\nDefault values:\nid,options\n- place.fields: Comma-separated list of fields for the place object. Expansion required.\n\nAllowed values:\ncontained_within,country,country_code,full_name,geo,id,name,place_type\n\nDefault values:\nid,full_name\n- user.fields: Comma-separated list of fields for the user object. Expansion required.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n- backfill_minutes: Provide a whole number between 1 and 5. \n\nThis parameter enables the recovery of up to five minutes worth of data that may have been missed during a disconnection. \n\nThe backfilled Tweets will automatically flow through a reconnected stream, with older Tweets generally being delivered before any newly matching Tweets.\nThis feature will deliver all Tweets that matched your rules and were published during the timeframe selected, meaning that if you were disconnected for 90 seconds, and you requested two minutes of backfill, you will receive 30 seconds worth of duplicate Tweets. Due to this, you should make sure your system is tolerant of duplicate \ndata.\n\n*This feature is currently only available to the academic research product track*.\n",
+    "source": "query_parameters",
+    "endpoint": "/2/tweets/sample/stream",
+    "method": "GET",
+    "category": "Sampled Stream",
+    "metadata": {
+      "name": "Stream (see description)",
+      "url": "https://api.twitter.com/2/tweets/sample/stream",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Spaces lookup by single ID\nMethod: GET\nPath: /2/spaces/:id?space.fields=&expansions=&user.fields=\n\nThis endpoint returns information about a single Space with the specified ID.",
+    "source": "description",
+    "endpoint": "/2/spaces/:id?space.fields=&expansions=&user.fields=",
+    "method": "GET",
+    "category": "Spaces/Spaces lookup",
+    "metadata": {
+      "name": "Spaces lookup by single ID",
+      "url": "https://api.twitter.com/2/spaces/:id?space.fields=&expansions=&user.fields=",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Spaces lookup by single ID\nQuery Parameters:\n- space.fields: Comma-separated list of fields from the Space object you want to return from your request.\n\nAvailable fields:\nhost_ids,created_at,creator_id,id,lang,invited_user_ids, participants,speaker_ids,started_at,state,title,updated_at, scheduled_start,is_ticketed\n\nDefault fields:\nid,state\n- expansions: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAvailable values:\ninvited_user_ids,speaker_ids,creator_id,host_ids\n- user.fields: Comma-separated list of fields from the Space object you want to return from your request.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n",
+    "source": "query_parameters",
+    "endpoint": "/2/spaces/:id?space.fields=&expansions=&user.fields=",
+    "method": "GET",
+    "category": "Spaces/Spaces lookup",
+    "metadata": {
+      "name": "Spaces lookup by single ID",
+      "url": "https://api.twitter.com/2/spaces/:id?space.fields=&expansions=&user.fields=",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Spaces lookup by single ID\nResponse Example (The request was successful):\n{\n \"data\": {\n  \"id\": \"\",\n  \"state\": \"est irure eu mollit\",\n  \"host_ids\": [\n   \"<string>\",\n   \"<string>\"\n  ],\n  \"created_at\": \"<dateTime>\",\n  \"creator_id\": \"<string>\",\n  \"lang\": \"pariatur tempor in\",\n  \"is_ticketed\": \"<boolean>\",\n  \"invited_user_ids\": [\n   \"<string>\",\n   \"<string>\"\n  ],\n  \"participant_count\": \"<integer>\",\n  \"scheduled_start\": \"<dateTime>\",\n  \"speaker_ids\": [\n   \"<string>\",\n   \"<string>\"\n  ],\n  \"started_at\": \"<dateTime>\",\n  \"title\": \"<string>\",\n  \"updated_at\": \"<dateTime>\"\n },\n \"includes\": {\n  \"users\": [\n   {\n    \"id\": \"<string>\",\n    \"name\": \"<string>\",\n    \"username\": \"<string>\",\n    \"created_at\": \"<dateTime>\",\n    \"protected\": \"<boolean>\",\n    \"verified\": \"<boolean>\",\n    \"withheld\": {\n     \"country_codes\": [\n      {\n       \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n      }\n     ],\n     \"scope\": \"<string>\"\n    },\n    \"profile_image_url\": \"<uri>\",\n    \"location\": \"<string>\",\n    \"url\": \"<string>\",\n    \"description\": \"<string>\",\n    \"entities\": {",
+    "source": "response",
+    "endpoint": "/2/spaces/:id?space.fields=&expansions=&user.fields=",
+    "method": "GET",
+    "category": "Spaces/Spaces lookup",
+    "metadata": {
+      "name": "Spaces lookup by single ID",
+      "url": "https://api.twitter.com/2/spaces/:id?space.fields=&expansions=&user.fields=",
+      "type": "response_example",
+      "response_name": "The request was successful"
+    }
+  },
+  {
+    "content": "Endpoint: Spaces lookup by single ID\nResponse Example (The request has failed.):\n{\n \"code\": \"<integer>\",\n \"message\": \"<string>\"\n}",
+    "source": "response",
+    "endpoint": "/2/spaces/:id?space.fields=&expansions=&user.fields=",
+    "method": "GET",
+    "category": "Spaces/Spaces lookup",
+    "metadata": {
+      "name": "Spaces lookup by single ID",
+      "url": "https://api.twitter.com/2/spaces/:id?space.fields=&expansions=&user.fields=",
+      "type": "response_example",
+      "response_name": "The request has failed."
+    }
+  },
+  {
+    "content": "Endpoint: Spaces lookup by list of IDs\nMethod: GET\nPath: /2/spaces?ids=&space.fields=&expansions=&user.fields=\n\nThis endpoint returns information about one or more Spaces with the specified comma-separated list of IDs. You can request up to 100 Spaces in a single request",
+    "source": "description",
+    "endpoint": "/2/spaces?ids=&space.fields=&expansions=&user.fields=",
+    "method": "GET",
+    "category": "Spaces/Spaces lookup",
+    "metadata": {
+      "name": "Spaces lookup by list of IDs",
+      "url": "https://api.twitter.com/2/spaces?ids=&space.fields=&expansions=&user.fields=",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Spaces lookup by list of IDs\nQuery Parameters:\n- ids: Required. A comma separated list of IDs of the Spaces to lookup. You can specify up to 100 IDs.\n- space.fields: Comma-separated list of fields from the Space object you want to return from your request.\n\nAvailable fields:\nhost_ids,created_at,creator_id,id,lang,invited_user_ids, participants,speaker_ids,started_at,state,title,updated_at, scheduled_start,is_ticketed\n\nDefault fields:\nid,state\n- expansions: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAvailable values:\ninvited_user_ids,speaker_ids,creator_id,host_ids\n- user.fields: Comma-separated list of fields from the Space object you want to return from your request.\n\nAllowed values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n",
+    "source": "query_parameters",
+    "endpoint": "/2/spaces?ids=&space.fields=&expansions=&user.fields=",
+    "method": "GET",
+    "category": "Spaces/Spaces lookup",
+    "metadata": {
+      "name": "Spaces lookup by list of IDs",
+      "url": "https://api.twitter.com/2/spaces?ids=&space.fields=&expansions=&user.fields=",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Spaces lookup by list of IDs\nResponse Example (The request was successful):\n{\n \"data\": [\n  {\n   \"id\": \"\",\n   \"state\": \"dolore qui sunt non\",\n   \"host_ids\": [\n    \"<string>\",\n    \"<string>\"\n   ],\n   \"created_at\": \"<dateTime>\",\n   \"creator_id\": \"<string>\",\n   \"lang\": \"ipsum aliqua\",\n   \"is_ticketed\": \"<boolean>\",\n   \"invited_user_ids\": [\n    \"<string>\",\n    \"<string>\"\n   ],\n   \"participant_count\": \"<integer>\",\n   \"scheduled_start\": \"<dateTime>\",\n   \"speaker_ids\": [\n    \"<string>\",\n    \"<string>\"\n   ],\n   \"started_at\": \"<dateTime>\",\n   \"title\": \"<string>\",\n   \"updated_at\": \"<dateTime>\"\n  }\n ],\n \"includes\": {\n  \"users\": [\n   {\n    \"id\": \"<string>\",\n    \"name\": \"<string>\",\n    \"username\": \"<string>\",\n    \"created_at\": \"<dateTime>\",\n    \"protected\": \"<boolean>\",\n    \"verified\": \"<boolean>\",\n    \"withheld\": {\n     \"country_codes\": [\n      {\n       \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n      }\n     ],\n     \"scope\": \"<string>\"\n    },\n    \"profile_image_url\": \"<uri>\",\n    \"location\": \"<string>\",\n    \"url\": \"<string>\",\n    \"description\": \"<st",
+    "source": "response",
+    "endpoint": "/2/spaces?ids=&space.fields=&expansions=&user.fields=",
+    "method": "GET",
+    "category": "Spaces/Spaces lookup",
+    "metadata": {
+      "name": "Spaces lookup by list of IDs",
+      "url": "https://api.twitter.com/2/spaces?ids=&space.fields=&expansions=&user.fields=",
+      "type": "response_example",
+      "response_name": "The request was successful"
+    }
+  },
+  {
+    "content": "Endpoint: Spaces lookup by list of IDs\nResponse Example (The request has failed.):\n{\n \"code\": \"<integer>\",\n \"message\": \"<string>\"\n}",
+    "source": "response",
+    "endpoint": "/2/spaces?ids=&space.fields=&expansions=&user.fields=",
+    "method": "GET",
+    "category": "Spaces/Spaces lookup",
+    "metadata": {
+      "name": "Spaces lookup by list of IDs",
+      "url": "https://api.twitter.com/2/spaces?ids=&space.fields=&expansions=&user.fields=",
+      "type": "response_example",
+      "response_name": "The request has failed."
+    }
+  },
+  {
+    "content": "Endpoint: Lookup Spaces created by one or more users\nMethod: GET\nPath: /2/spaces/by/creator_id?user_ids=&space.fields=&expansions=&user.fields=\n\nThis endpoint returns information about a user. Specify user by username.",
+    "source": "description",
+    "endpoint": "/2/spaces/by/creator_id?user_ids=&space.fields=&expansions=&user.fields=",
+    "method": "GET",
+    "category": "Spaces/Spaces lookup",
+    "metadata": {
+      "name": "Lookup Spaces created by one or more users",
+      "url": "https://api.twitter.com/2/spaces/by/creator_id?user_ids=&space.fields=&expansions=&user.fields=",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Lookup Spaces created by one or more users\nQuery Parameters:\n- user_ids: Required. A comma-separated list of user IDs. You can specify up 100 IDs in a single request.\n- space.fields: Comma-separated list of fields from the Space object you want to return from your request.\n\nAvailable fields:\nhost_ids,created_at,creator_id,id,lang,invited_user_ids, participants,speaker_ids,started_at,state,title,updated_at, scheduled_start,is_ticketed\n\nDefault fields:\nid,state\n- expansions: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAvailable values:\ninvited_user_ids,speaker_ids,creator_id,host_ids\n- user.fields: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAvailable values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name.username\n",
+    "source": "query_parameters",
+    "endpoint": "/2/spaces/by/creator_id?user_ids=&space.fields=&expansions=&user.fields=",
+    "method": "GET",
+    "category": "Spaces/Spaces lookup",
+    "metadata": {
+      "name": "Lookup Spaces created by one or more users",
+      "url": "https://api.twitter.com/2/spaces/by/creator_id?user_ids=&space.fields=&expansions=&user.fields=",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Lookup Spaces created by one or more users\nResponse Example (The request was successful):\n{\n \"data\": [\n  {\n   \"id\": \"\",\n   \"state\": \"dolore qui sunt non\",\n   \"host_ids\": [\n    \"<string>\",\n    \"<string>\"\n   ],\n   \"created_at\": \"<dateTime>\",\n   \"creator_id\": \"<string>\",\n   \"lang\": \"ipsum aliqua\",\n   \"is_ticketed\": \"<boolean>\",\n   \"invited_user_ids\": [\n    \"<string>\",\n    \"<string>\"\n   ],\n   \"participant_count\": \"<integer>\",\n   \"scheduled_start\": \"<dateTime>\",\n   \"speaker_ids\": [\n    \"<string>\",\n    \"<string>\"\n   ],\n   \"started_at\": \"<dateTime>\",\n   \"title\": \"<string>\",\n   \"updated_at\": \"<dateTime>\"\n  }\n ],\n \"includes\": {\n  \"users\": [\n   {\n    \"id\": \"<string>\",\n    \"name\": \"<string>\",\n    \"username\": \"<string>\",\n    \"created_at\": \"<dateTime>\",\n    \"protected\": \"<boolean>\",\n    \"verified\": \"<boolean>\",\n    \"withheld\": {\n     \"country_codes\": [\n      {\n       \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n      }\n     ],\n     \"scope\": \"<string>\"\n    },\n    \"profile_image_url\": \"<uri>\",\n    \"location\": \"<string>\",\n    \"url\": \"<string>\",\n    \"description\": \"<st",
+    "source": "response",
+    "endpoint": "/2/spaces/by/creator_id?user_ids=&space.fields=&expansions=&user.fields=",
+    "method": "GET",
+    "category": "Spaces/Spaces lookup",
+    "metadata": {
+      "name": "Lookup Spaces created by one or more users",
+      "url": "https://api.twitter.com/2/spaces/by/creator_id?user_ids=&space.fields=&expansions=&user.fields=",
+      "type": "response_example",
+      "response_name": "The request was successful"
+    }
+  },
+  {
+    "content": "Endpoint: Lookup Spaces created by one or more users\nResponse Example (The request has failed.):\n{\n \"code\": \"<integer>\",\n \"message\": \"<string>\"\n}",
+    "source": "response",
+    "endpoint": "/2/spaces/by/creator_id?user_ids=&space.fields=&expansions=&user.fields=",
+    "method": "GET",
+    "category": "Spaces/Spaces lookup",
+    "metadata": {
+      "name": "Lookup Spaces created by one or more users",
+      "url": "https://api.twitter.com/2/spaces/by/creator_id?user_ids=&space.fields=&expansions=&user.fields=",
+      "type": "response_example",
+      "response_name": "The request has failed."
+    }
+  },
+  {
+    "content": "Endpoint: Search Spaces by title\nMethod: GET\nPath: /2/spaces/search?query=&state=live&space.fields=&expansions=&user.fields\n\nThis endpoint returns Spaces matching the specified keyword query.",
+    "source": "description",
+    "endpoint": "/2/spaces/search?query=&state=live&space.fields=&expansions=&user.fields",
+    "method": "GET",
+    "category": "Spaces/Search Spaces",
+    "metadata": {
+      "name": "Search Spaces by title",
+      "url": "https://api.twitter.com/2/spaces/search?query=&state=live&space.fields=&expansions=&user.fields",
+      "type": "endpoint_description"
+    }
+  },
+  {
+    "content": "Endpoint: Search Spaces by title\nQuery Parameters:\n- query: Required. A search term. Can be a keyword, hashtag, or mention.\n- state: Required. Return only Spaces with a specific running status.\n\nAllowed values:\nlive,scheduled\n- space.fields: Comma-separated list of fields from the Space object you want to return from your request.\n\nAvailable fields:\nhost_ids,created_at,creator_id,id,lang,invited_user_ids, participants,speaker_ids,started_at,state,title,updated_at, scheduled_start,is_ticketed\n\nDefault fields:\nid,state\n- expansions: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAvailable values:\ninvited_user_ids,speaker_ids,creator_id,host_ids\n- user.fields: Comma-separated list of fields to expand. Expansions enable requests to expand an ID into a full object in the includes response object.\n\nAvailable values:\ncreated_at,description,entities,id,location,name,pinned_tweet_id,profile_image_url,protected,public_metrics,url,username,verified,withheld\n\nDefault values:\nid,name,username\n",
+    "source": "query_parameters",
+    "endpoint": "/2/spaces/search?query=&state=live&space.fields=&expansions=&user.fields",
+    "method": "GET",
+    "category": "Spaces/Search Spaces",
+    "metadata": {
+      "name": "Search Spaces by title",
+      "url": "https://api.twitter.com/2/spaces/search?query=&state=live&space.fields=&expansions=&user.fields",
+      "type": "query_parameters"
+    }
+  },
+  {
+    "content": "Endpoint: Search Spaces by title\nResponse Example (The request was successful):\n{\n \"data\": [\n  {\n   \"id\": \"\",\n   \"state\": \"dolore qui sunt non\",\n   \"host_ids\": [\n    \"<string>\",\n    \"<string>\"\n   ],\n   \"created_at\": \"<dateTime>\",\n   \"creator_id\": \"<string>\",\n   \"lang\": \"ipsum aliqua\",\n   \"is_ticketed\": \"<boolean>\",\n   \"invited_user_ids\": [\n    \"<string>\",\n    \"<string>\"\n   ],\n   \"participant_count\": \"<integer>\",\n   \"scheduled_start\": \"<dateTime>\",\n   \"speaker_ids\": [\n    \"<string>\",\n    \"<string>\"\n   ],\n   \"started_at\": \"<dateTime>\",\n   \"title\": \"<string>\",\n   \"updated_at\": \"<dateTime>\"\n  }\n ],\n \"includes\": {\n  \"users\": [\n   {\n    \"id\": \"<string>\",\n    \"name\": \"<string>\",\n    \"username\": \"<string>\",\n    \"created_at\": \"<dateTime>\",\n    \"protected\": \"<boolean>\",\n    \"verified\": \"<boolean>\",\n    \"withheld\": {\n     \"country_codes\": [\n      {\n       \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n      }\n     ],\n     \"scope\": \"<string>\"\n    },\n    \"profile_image_url\": \"<uri>\",\n    \"location\": \"<string>\",\n    \"url\": \"<string>\",\n    \"description\": \"<st",
+    "source": "response",
+    "endpoint": "/2/spaces/search?query=&state=live&space.fields=&expansions=&user.fields",
+    "method": "GET",
+    "category": "Spaces/Search Spaces",
+    "metadata": {
+      "name": "Search Spaces by title",
+      "url": "https://api.twitter.com/2/spaces/search?query=&state=live&space.fields=&expansions=&user.fields",
+      "type": "response_example",
+      "response_name": "The request was successful"
+    }
+  },
+  {
+    "content": "Endpoint: Create a batch compliance job\nRequest Body Example:\n{\n    \"type\": \"tweets\"\n}",
+    "source": "request_body",
+    "endpoint": "/2/compliance/jobs",
+    "method": "POST",
+    "category": "Batch Compliance",
+    "metadata": {
+      "name": "Create a batch compliance job",
+      "url": "https://api.twitter.com/2/compliance/jobs",
+      "type": "request_body"
+    }
+  },
+  {
+    "content": "Endpoint: Get all batch compliance jobs\nQuery Parameters:\n- type: \n",
+    "source": "query_parameters",
+    "endpoint": "/2/compliance/jobs?type=tweets",
+    "method": "GET",
+    "category": "Batch Compliance",
+    "metadata": {
+      "name": "Get all batch compliance jobs",
+      "url": "https://api.twitter.com/2/compliance/jobs?type=tweets",
+      "type": "query_parameters"
+    }
+  }
+]

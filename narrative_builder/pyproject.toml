@@ -1,0 +1,12 @@
+[project]
+name = "narrative-builder"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.3.5",
+    "scikit-learn>=1.7.2",
+    "sentence-transformers>=5.1.2",
+    "torch>=2.9.1",
+]
